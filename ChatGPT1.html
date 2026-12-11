@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101a27">
+<title>La vida de Pi — A la deriva | Novela gráfica interactiva</title>
+<style>
+:root{
+  --ink:#101a27;--ink2:#1a2938;--paper:#f2ead8;--paper2:#e4d8c2;--cream:#fff8e9;
+  --sea:#153d50;--sea2:#23647a;--teal:#78b8b2;--gold:#e4b45c;--coral:#d8755f;
+  --line:#263340;--muted:#a9b5b9;--white:#f5f6ef;--shadow:0 18px 45px #06111b66;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(ellipse at 50% -10%,#24465a 0,#111d2a 50%,#0b121c 100%);color:var(--white);font-family:Georgia,'Times New Roman',serif;min-height:100vh}
+button{font:inherit}
+.app-shell{width:min(1240px,100%);margin:0 auto;padding:22px clamp(14px,3vw,34px) 48px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:4px 0 18px;border-bottom:1px solid #ffffff20;margin-bottom:22px}
+.brand{display:flex;align-items:center;gap:12px;letter-spacing:.14em;text-transform:uppercase;font:700 11px/1.2 Arial,sans-serif;color:#c5d5d4}
+.brand-mark{width:34px;height:34px;border:1px solid #8fc1bb;border-radius:50%;display:grid;place-items:center;color:var(--gold);font:20px Georgia;background:#143343}
+.top-actions{display:flex;align-items:center;gap:8px}
+.top-btn{border:1px solid #ffffff33;background:#172b3a;color:#dce6e1;padding:8px 12px;border-radius:99px;font:600 11px Arial,sans-serif;letter-spacing:.04em;cursor:pointer}
+.top-btn:hover{background:#23475a}
+.hero{position:relative;overflow:hidden;border:1px solid #ffffff2a;border-radius:20px;background:#102534;box-shadow:var(--shadow);min-height:490px;display:grid;grid-template-columns:1.04fr .96fr}
+.hero-copy{position:relative;z-index:2;padding:clamp(28px,5vw,62px);display:flex;flex-direction:column;justify-content:center}
+.kicker{color:var(--gold);font:700 10px Arial,sans-serif;letter-spacing:.25em;text-transform:uppercase;margin-bottom:18px}
+h1{font-size:clamp(38px,6.2vw,76px);line-height:.91;letter-spacing:-.055em;margin:0 0 20px;font-weight:700}
+h1 span{display:block;color:#9ec9c2;font-style:italic;font-weight:400;margin-top:8px}
+.hero-copy p{max-width:520px;color:#d1d9d4;font-size:16px;line-height:1.65;margin:0 0 14px}
+.hero-note{font:11px/1.5 Arial,sans-serif;color:#9eafb0;letter-spacing:.04em;margin-top:5px}
+.start-btn,.primary-btn{align-self:flex-start;border:0;border-radius:4px;background:var(--gold);color:#182330;padding:14px 21px;font:800 12px Arial,sans-serif;letter-spacing:.13em;text-transform:uppercase;cursor:pointer;box-shadow:0 6px 0 #9e7134;transition:transform .15s,box-shadow .15s;margin-top:18px}
+.start-btn:hover,.primary-btn:hover{transform:translateY(-2px);box-shadow:0 8px 0 #9e7134}
+.hero-art{position:relative;min-height:490px;background:linear-gradient(180deg,#193c50,#122a3a 55%,#0c2534);overflow:hidden}
+.hero-art:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 75% 22%,#edc88a50,transparent 23%),repeating-linear-gradient(110deg,transparent 0 19px,#d2e7e31a 20px 21px);opacity:.5}
+.hero-art svg{position:absolute;inset:0;width:100%;height:100%}
+.prologue{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:17px 0 0}
+.prologue-card{background:#152634;border:1px solid #ffffff21;border-radius:12px;padding:17px 18px}
+.prologue-card .num{font:700 10px Arial,sans-serif;color:var(--gold);letter-spacing:.15em}
+.prologue-card h3{margin:8px 0 6px;font-size:18px;font-weight:600}
+.prologue-card p{margin:0;color:#b9c5c3;font:13px/1.55 Arial,sans-serif}
+.hidden{display:none!important}
+.game-layout{display:grid;grid-template-columns:minmax(0,1fr) 278px;gap:22px;align-items:start}
+.story-area{min-width:0}
+.scene-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin:0 0 16px}
+.scene-eyebrow{font:700 10px Arial,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:7px}
+.scene-title{font-size:clamp(28px,4vw,43px);line-height:1;margin:0;letter-spacing:-.035em}
+.scene-subtitle{color:#aab9ba;font:12px Arial,sans-serif;margin:8px 0 0}
+.scene-count{white-space:nowrap;color:#c3ceca;font:10px Arial,sans-serif;letter-spacing:.12em;border:1px solid #ffffff32;border-radius:99px;padding:8px 11px}
+.comic-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.panel{position:relative;border:3px solid #0b1119;background:var(--paper);color:#15212c;box-shadow:0 7px 0 #050d15,0 13px 20px #0004;overflow:hidden;min-height:245px;display:flex;flex-direction:column;isolation:isolate}
+.panel:nth-child(3n){transform:rotate(.25deg)}
+.panel:nth-child(2n){transform:rotate(-.25deg)}
+.panel-art{position:relative;height:190px;background:#173c50;overflow:hidden;border-bottom:2px solid #111d29}
+.panel-art svg{width:100%;height:100%;display:block}
+.panel-meta{position:absolute;top:8px;left:8px;background:#111d29;color:#f8eedc;border:1px solid #e8d9b8;padding:5px 8px;font:700 9px Arial,sans-serif;letter-spacing:.11em;text-transform:uppercase;z-index:2}
+.panel-number{position:absolute;right:9px;top:7px;background:var(--gold);color:#172330;width:24px;height:24px;display:grid;place-items:center;border:2px solid #111d29;border-radius:50%;font:800 11px Arial,sans-serif;z-index:2}
+.panel-copy{padding:12px 14px 14px;min-height:82px;display:flex;align-items:center;gap:10px;background:linear-gradient(135deg,#fff8e9,#e9dfcc)}
+.panel-copy p{font-size:14px;line-height:1.42;margin:0;flex:1}
+.panel-copy .quote{font-size:20px;font-weight:700;color:#9a483e;line-height:1;white-space:nowrap}
+.panel-copy .thought{font-style:italic}
+.caption{position:absolute;bottom:10px;left:10px;max-width:78%;background:#fff8e9ed;border:2px solid #162431;padding:8px 10px;color:#162431;font:700 12px/1.28 Arial,sans-serif;box-shadow:3px 3px 0 #172330;z-index:2}
+.caption.right{left:auto;right:10px}
+.sfx{position:absolute;right:12px;bottom:12px;color:#fff4db;font:italic 900 29px/1 Arial,sans-serif;text-shadow:2px 2px 0 #162431,-1px -1px 0 #162431,1px -1px 0 #162431,-1px 1px 0 #162431;transform:rotate(-9deg);z-index:2}
+.decision-block{margin:24px 0 0;background:#f0e7d5;color:#182633;border-radius:10px;border:2px solid #0a111a;padding:20px;box-shadow:0 7px 0 #050d15}
+.decision-kicker{font:800 10px Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#a05445}
+.decision-block h3{font-size:25px;margin:8px 0 6px;line-height:1.05}
+.decision-intro{font:13px/1.5 Arial,sans-serif;color:#53616a;margin:0 0 15px}
+.choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.choice{display:flex;flex-direction:column;text-align:left;gap:8px;background:#fff9ed;color:#172330;border:1.5px solid #273744;border-radius:7px;padding:13px 13px 12px;cursor:pointer;min-height:142px;transition:transform .15s,background .15s,border .15s}
+.choice:hover{transform:translateY(-3px);background:#fffdf6;border-color:#bb8141}
+.choice .choice-no{font:800 10px Arial,sans-serif;color:#a55645;letter-spacing:.14em}
+.choice strong{font-size:15px;line-height:1.2}
+.choice span:last-child{font:12px/1.4 Arial,sans-serif;color:#56616a}
+.choice:focus-visible,.top-btn:focus-visible,.start-btn:focus-visible,.primary-btn:focus-visible{outline:3px solid #78b8b2;outline-offset:3px}
+.sidebar{position:sticky;top:16px;display:flex;flex-direction:column;gap:13px}
+.side-card{border:1px solid #ffffff27;border-radius:12px;background:linear-gradient(145deg,#1c3444,#122432);padding:16px}
+.side-title{display:flex;justify-content:space-between;align-items:center;gap:8px;font:800 10px Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#d6e0d9;margin-bottom:14px}
+.condition{font:12px/1.45 Arial,sans-serif;color:#b9c7c4;margin:-5px 0 14px}
+.stat{margin:0 0 12px}
+.stat:last-child{margin-bottom:0}
+.stat-top{display:flex;justify-content:space-between;gap:8px;margin-bottom:6px;color:#d6ded9;font:12px Arial,sans-serif}
+.stat-top span:last-child{color:#e5b967;font-weight:700}
+.meter{height:6px;background:#081721;border-radius:99px;overflow:hidden}
+.meter i{display:block;height:100%;background:linear-gradient(90deg,#4d9696,#d9ba75);border-radius:99px;transition:width .35s}
+.log-list{display:flex;flex-direction:column;gap:9px}
+.log-entry{border-left:2px solid #b98e54;padding:2px 0 2px 9px;font:11px/1.4 Arial,sans-serif;color:#afbfbb}
+.log-entry strong{display:block;color:#e3e7dd;font-size:10px;margin-bottom:2px}
+.empty-log{font:11px/1.5 Arial,sans-serif;color:#83999c}
+.survival-note{font:12px/1.55 Arial,sans-serif;color:#bfcbc7;margin:0}
+.survival-note strong{color:#e5bb6e}
+.status-strip{margin-top:15px;border-top:1px solid #ffffff27;padding-top:13px;display:flex;gap:9px;align-items:flex-start;color:#bdc9c5;font:12px/1.45 Arial,sans-serif}
+.status-icon{font-size:17px;line-height:1}
+.status-strip strong{color:#f1d49a}
+.ending{border:1px solid #ffffff29;border-radius:16px;overflow:hidden;background:linear-gradient(150deg,#1b3544,#0d1d2b);box-shadow:var(--shadow);display:grid;grid-template-columns:.9fr 1.1fr}
+.ending-art{min-height:360px;background:#15394a;position:relative}
+.ending-art svg{width:100%;height:100%;position:absolute;inset:0}
+.ending-copy{padding:clamp(25px,4vw,48px);display:flex;flex-direction:column;justify-content:center}
+.ending-copy h2{font-size:clamp(32px,5vw,55px);line-height:.97;margin:8px 0 14px}
+.ending-copy p{font-size:15px;line-height:1.7;color:#c8d3cd;margin:0 0 12px}
+.ending-label{color:var(--gold);font:800 10px Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase}
+.ending-stats{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0 6px}
+.ending-stats span{font:10px Arial,sans-serif;border:1px solid #ffffff34;border-radius:99px;padding:7px 9px;color:#d4dfd9}
+.footer{margin:24px 0 0;text-align:center;color:#718589;font:10px/1.5 Arial,sans-serif;letter-spacing:.04em}
+.toast{position:fixed;bottom:18px;left:50%;transform:translate(-50%,20px);background:#f4ead7;color:#182531;padding:11px 16px;border-radius:6px;box-shadow:var(--shadow);font:12px Arial,sans-serif;opacity:0;pointer-events:none;transition:.25s;z-index:20}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:900px){.game-layout{grid-template-columns:minmax(0,1fr) 245px}.choices{grid-template-columns:1fr}.choice{min-height:auto}.choice strong{font-size:16px}.choice span:last-child{font-size:13px}}
+@media(max-width:700px){.hero{grid-template-columns:1fr}.hero-copy{padding:30px 25px}.hero-art{min-height:270px;grid-row:1}.prologue{grid-template-columns:1fr}.game-layout{grid-template-columns:1fr}.sidebar{position:static;display:grid;grid-template-columns:1fr 1fr}.sidebar .side-card:last-child{grid-column:1/-1}.comic-grid{grid-template-columns:1fr}.panel{min-height:0}.panel-art{height:210px}.scene-head{align-items:flex-start}.scene-count{margin-top:5px}.ending{grid-template-columns:1fr}.ending-art{min-height:230px}}
+@media(max-width:420px){.app-shell{padding-inline:11px}.topbar{align-items:flex-start}.brand{font-size:9px}.top-btn{font-size:10px;padding:7px 9px}.sidebar{grid-template-columns:1fr}.sidebar .side-card:last-child{grid-column:auto}.scene-count{font-size:9px}.panel-art{height:185px}}
+</style>
+</head>
+<body>
+<div class="app-shell">
+  <header class="topbar">
+    <div class="brand"><div class="brand-mark">波</div><span>Relato interactivo · Océano Pacífico</span></div>
+    <div class="top-actions"><button class="top-btn" id="soundBtn" type="button" aria-pressed="false">♫ Sonido: apagado</button><button class="top-btn" id="restartTop" type="button">↺ Reiniciar</button></div>
+  </header>
+
+  <main>
+    <section id="introScreen">
+      <div class="hero">
+        <div class="hero-copy">
+          <div class="kicker">Una historia de supervivencia y convivencia</div>
+          <h1>LA VIDA<br>DE PI <span>A la deriva</span></h1>
+          <p>Un muchacho. Un bote salvavidas. Un océano que no termina. Y una presencia que convierte cada decisión en una cuestión de vida o muerte.</p>
+          <p class="hero-note">Novela gráfica interactiva · Tus decisiones alteran los recursos, la confianza y el desenlace.</p>
+          <button class="start-btn" id="startBtn" type="button">Comenzar la travesía <span aria-hidden="true">→</span></button>
+        </div>
+        <div class="hero-art" aria-label="Ilustración de un bote en medio del océano">
+          <svg viewBox="0 0 700 560" preserveAspectRatio="xMidYMid slice" role="img">
+            <defs><linearGradient id="heroSky" x2="0" y2="1"><stop stop-color="#274e62"/><stop offset="1" stop-color="#102c3d"/></linearGradient><linearGradient id="heroSea" x2="0" y2="1"><stop stop-color="#28637a"/><stop offset="1" stop-color="#0a2537"/></linearGradient></defs>
+            <rect width="700" height="560" fill="url(#heroSky)"/><circle cx="510" cy="150" r="68" fill="#edc68d" opacity=".8"/><circle cx="510" cy="150" r="100" fill="#eac78b" opacity=".12"/>
+            <path d="M0 300 Q100 280 210 303 T430 300 T700 292 V560 H0Z" fill="url(#heroSea)"/>
+            <g fill="none" stroke="#b6d5d0" opacity=".27" stroke-width="3"><path d="M0 340 Q80 318 170 340 T350 336 T530 338 T700 330"/><path d="M20 395 Q110 376 200 397 T380 394 T570 394 T710 390"/><path d="M-30 470 Q80 448 180 468 T390 466 T590 466 T720 462"/></g>
+            <path d="M180 323 Q330 292 495 319 L468 365 Q325 387 202 363Z" fill="#d5b987" stroke="#101e2b" stroke-width="8"/><path d="M200 341 Q325 354 476 340" fill="none" stroke="#5d4c38" stroke-width="5"/>
+            <path d="M260 320 Q300 265 372 284 L420 322Z" fill="#d7c6a5" stroke="#101e2b" stroke-width="7"/><path d="M279 311 Q326 275 389 309" fill="none" stroke="#826d55" stroke-width="5"/>
+            <g transform="translate(347 278)"><path d="M-22 8 Q-31 -25 -7 -37 Q12 -43 21 -20 L19 11Z" fill="#8e573d" stroke="#101a27" stroke-width="5"/><path d="M-19 -16 Q-9 -29 14 -21" fill="none" stroke="#f2d5a5" stroke-width="4"/><path d="M-15 9 L-27 31 M10 8 L19 30" stroke="#111c29" stroke-width="8" stroke-linecap="round"/></g>
+            <g opacity=".45" stroke="#e9f4e7" stroke-width="2"><path d="M65 70 L180 20 M100 100 L250 32 M560 35 L660 4 M590 90 L700 50"/><path d="M30 190 L160 162 M570 225 L700 195"/></g>
+          </svg>
+        </div>
+      </div>
+      <div class="prologue">
+        <article class="prologue-card"><div class="num">01 · ANTES</div><h3>Una infancia entre animales</h3><p>Pi creció en Pondicherry, India, en una familia que cuidaba un zoológico. Aprendió a observar a los animales y a respetar la distancia que separa la curiosidad del peligro.</p></article>
+        <article class="prologue-card"><div class="num">02 · EL VIAJE</div><h3>Un barco hacia Canadá</h3><p>Su familia decidió emigrar y embarcó con parte de los animales del zoológico. Pi dejó atrás su hogar con la esperanza de empezar una vida nueva al otro lado del mundo.</p></article>
+        <article class="prologue-card"><div class="num">03 · EL NAUFRAGIO</div><h3>La noche que lo cambió todo</h3><p>Una tormenta golpeó el carguero en mitad del Pacífico. El barco desapareció bajo las olas. Pi despertó en un bote salvavidas, rodeado de animales y sin saber si alguien más había sobrevivido.</p></article>
+      </div>
+    </section>
+
+    <section id="gameScreen" class="hidden" aria-live="polite">
+      <div class="game-layout">
+        <div class="story-area">
+          <div class="scene-head"><div><div class="scene-eyebrow" id="sceneEyebrow">Capítulo 01 · El bote</div><h2 class="scene-title" id="sceneTitle">Después del rugido</h2><p class="scene-subtitle" id="sceneSubtitle"></p></div><div class="scene-count" id="sceneCount">ESCENA 01</div></div>
+          <div class="comic-grid" id="comicGrid"></div>
+          <section class="decision-block" id="decisionBlock">
+            <div class="decision-kicker">Tu decisión</div><h3 id="decisionTitle">¿Qué hará Pi?</h3><p class="decision-intro" id="decisionIntro">Cada elección tiene consecuencias.</p>
+            <div class="choices" id="choices"></div>
+          </section>
+          <div class="status-strip"><div class="status-icon">✦</div><div><strong>Situación actual:</strong> <span id="statusSummary"></span></div></div>
+        </div>
+        <aside class="sidebar">
+          <section class="side-card"><div class="side-title"><span>Estado de Pi</span><span>◈</span></div><p class="condition" id="piCondition">Agotado, pero consciente.</p><div id="statsPanel"></div></section>
+          <section class="side-card"><div class="side-title"><span>Bitácora</span><span>⌁</span></div><div class="log-list" id="logList"><div class="empty-log">Tus decisiones aparecerán aquí.</div></div></section>
+          <section class="side-card"><div class="side-title"><span>Regla del bote</span><span>⚓</span></div><p class="survival-note">El miedo puede salvarte una vez. <strong>La disciplina tendrá que salvarte cada día.</strong> Observa, aprende y no confundas confianza con descuido.</p></section>
+        </aside>
+      </div>
+    </section>
+
+    <section id="endingScreen" class="hidden"></section>
+  </main>
+  <footer class="footer">FICCIÓN INTERACTIVA · RELATO ORIGINAL INSPIRADO EN EL UNIVERSO DE LA VIDA DE PI · LAS DECISIONES CAMBIAN EL RUMBO</footer>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+const $ = (id) => document.getElementById(id);
+const clamp = (n,min=0,max=5) => Math.max(min,Math.min(max,n));
+const initialState = () => ({water:3,food:3,energy:4,trust:0,resolve:1,danger:2,compassion:0,insight:0,supplies:0,scene:'s1',turn:1,log:[],route:''});
+let state = initialState();
+let soundOn = false;
+let audioContext = null;
+
+// Pequeñas ilustraciones vectoriales originales: tinta, tramas, planos y contraste de manga.
+function drawArt(kind,seed=0){
+ const sky = `<defs><linearGradient id="sky${seed}" x2="0" y2="1"><stop stop-color="#244c61"/><stop offset="1" stop-color="#102a3b"/></linearGradient><linearGradient id="sea${seed}" x2="0" y2="1"><stop stop-color="#34748a"/><stop offset="1" stop-color="#102d40"/></linearGradient><pattern id="dots${seed}" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r="1" fill="#081c2a" opacity=".35"/></pattern></defs>`;
+ const sea = `<path d="M0 205 Q75 181 150 205 T300 203 T450 200 T600 205 V340 H0Z" fill="url(#sea${seed})"/><g fill="none" stroke="#c2ded8" stroke-width="2" opacity=".42"><path d="M0 238 Q75 221 150 238 T300 238 T450 233 T600 238"/><path d="M-20 285 Q60 269 140 285 T300 285 T460 282 T620 285"/><path d="M20 320 Q100 307 180 320 T340 319 T500 316 T620 318"/></g>`;
+ const boat = (x=165,y=205,scale=1) => `<g transform="translate(${x} ${y}) scale(${scale})"><path d="M0 42 Q115 65 270 42 L243 88 Q122 108 23 84Z" fill="#d8c39b" stroke="#101c28" stroke-width="7"/><path d="M22 60 Q130 82 252 58" fill="none" stroke="#725d48" stroke-width="4"/><path d="M31 45 L40 2 L225 3 L239 47" fill="#b78d59" stroke="#182633" stroke-width="5"/><path d="M49 10 L209 10" stroke="#f5e4bd" stroke-width="4" opacity=".7"/></g>`;
+ const pi = (x=300,y=178,s=1,pose='sit') => `<g transform="translate(${x} ${y}) scale(${s})" stroke="#111d29" stroke-width="4" stroke-linejoin="round"><path d="M-23 13 Q-37 33 -28 68 L-4 74 L27 67 L21 20Z" fill="#eee5d2"/><path d="M-27 29 L-49 61 M18 29 L43 58" fill="none" stroke-width="10" stroke-linecap="round"/><path d="M-8 71 L-19 106 M14 70 L31 105" fill="none" stroke="#6f5542" stroke-width="10" stroke-linecap="round"/><path d="M-23 -7 Q-31 -40 -6 -48 Q21 -53 29 -23 L20 11 Q2 24 -19 6Z" fill="#a96b4d"/><path d="M-26 -34 Q-12 -63 19 -47 L30 -24 Q4 -37 -17 -19Z" fill="#141c25"/><path d="M-19 -4 Q-7 -14 2 -5 M8 -4 Q18 -12 23 -4" fill="none" stroke="#f1e4ce" stroke-width="3"/><path d="M-4 8 Q4 13 12 7" fill="none" stroke="#422b28" stroke-width="2"/>${pose==='reach'?'<path d="M20 26 L58 4" fill="none" stroke-width="8" stroke-linecap="round"/>':''}</g>`;
+ const tiger = (x=435,y=198,s=1) => `<g transform="translate(${x} ${y}) scale(${s})" stroke="#111a23" stroke-width="5" stroke-linejoin="round"><path d="M-67 13 Q-61 -19 -20 -25 Q35 -35 67 5 L74 47 Q26 64 -47 47Z" fill="#e7a24f"/><path d="M-52 -1 L-32 19 L-43 38 M-11 -20 L-1 8 L-16 29 M28 -20 L20 8 L39 28 M56 -6 L43 10" fill="none" stroke="#18212a" stroke-width="8"/><path d="M43 -13 Q64 -47 92 -22 L103 5 Q87 30 55 20Z" fill="#e6a14e"/><path d="M53 -29 L47 -48 L68 -37 M83 -29 L101 -44 L100 -17" fill="#e6a14e"/><path d="M60 -3 L76 -9 L89 -2" fill="none" stroke="#f9ebd4" stroke-width="4"/><ellipse cx="82" cy="-4" rx="4" ry="6" fill="#9cc3a6" stroke="none"/><path d="M-41 43 L-50 71 M27 47 L34 72" fill="none" stroke-width="11" stroke-linecap="round"/><path d="M-66 18 Q-104 18 -101 -11" fill="none" stroke="#e7a24f" stroke-width="10" stroke-linecap="round"/><path d="M-99 -11 L-108 -28" fill="none" stroke="#18212a" stroke-width="7"/></g>`;
+ const speed = `<g stroke="#e8eee1" stroke-width="2" opacity=".28"><path d="M10 28 L160 8 M0 54 L120 34 M420 25 L590 2 M480 65 L620 44 M30 145 L150 133"/></g>`;
+ let content='';
+ if(kind==='horizon') content=`<rect width="600" height="340" fill="url(#sky${seed})"/><circle cx="468" cy="91" r="44" fill="#e8c994" opacity=".9"/>${sea}${boat(160,198,.96)}${pi(300,175,.93)}<path d="M0 150 Q140 120 265 150 T600 140" fill="none" stroke="#d5e7db" stroke-width="3" opacity=".25"/>`;
+ if(kind==='water') content=`<rect width="600" height="340" fill="#17394d"/>${sea}<path d="M0 0 L600 0 L600 90 Q450 135 330 94 T0 110Z" fill="#325d6c" opacity=".7"/>${boat(150,205,1.04)}<g transform="translate(280 188)"><path d="M-5 0 Q20 -30 45 4 L44 36 L-6 34Z" fill="#f0e8d6" stroke="#111d29" stroke-width="4"/><path d="M8 3 L31 30" stroke="#a96b4d" stroke-width="12"/></g>${speed}`;
+ if(kind==='animals') content=`<rect width="600" height="340" fill="url(#sky${seed})"/>${sea}${boat(80,210,1.45)}<g transform="translate(230 210)" stroke="#14202a" stroke-width="5"><path d="M-63 -15 Q-47 -50 -4 -38 Q36 -35 43 0 L30 34 L-51 30Z" fill="#efe4ca"/><path d="M-50 -31 L-43 26 M-17 -38 L-11 30 M17 -26 L9 30" stroke="#443e38" stroke-width="8"/><path d="M-65 -3 L-83 -29" stroke="#4b5660" stroke-width="8"/></g><g transform="translate(390 195)" stroke="#111d29" stroke-width="5"><path d="M-28 0 Q-38 -28 -7 -44 Q29 -38 31 -4 L20 41 L-26 35Z" fill="#b36e4d"/><path d="M-17 -35 Q-25 -60 8 -58 Q30 -52 28 -31" fill="#8a563e"/><path d="M-27 20 L-52 45 M25 15 L45 40" stroke-width="9" stroke-linecap="round"/></g>${tiger(510,236,.58)}`;
+ if(kind==='tarp') content=`<rect width="600" height="340" fill="#1b4052"/>${sea}${boat(94,205,1.5)}<path d="M170 220 Q190 80 385 97 Q500 106 538 235Z" fill="#b98f5c" stroke="#101c29" stroke-width="9"/><path d="M177 222 Q325 158 538 235" stroke="#f0d7ab" stroke-width="4" fill="none"/><path d="M328 173 Q348 147 375 171" stroke="#111d29" stroke-width="7" fill="none"/><path d="M350 175 Q361 165 373 175" stroke="#e0a451" stroke-width="4" fill="none"/><g stroke="#f1d8ae" stroke-width="3" opacity=".55"><path d="M420 40 L520 15 M450 63 L570 32 M34 78 L135 58"/></g>`;
+ if(kind==='night') content=`<rect width="600" height="340" fill="#101f37"/><circle cx="460" cy="65" r="43" fill="#d7d6c5" opacity=".88"/><g fill="#dcefe1" opacity=".8"><circle cx="72" cy="52" r="2"/><circle cx="140" cy="98" r="2"/><circle cx="270" cy="44" r="2"/><circle cx="357" cy="82" r="2"/><circle cx="540" cy="132" r="2"/><circle cx="218" cy="131" r="2"/></g>${sea}${boat(150,207,1.1)}<g fill="none" stroke="#78d5bf" stroke-width="3" opacity=".8"><path d="M0 245 Q30 225 60 247 T120 246 T180 247 T240 246 T300 247 T360 246 T420 247 T480 246 T540 247 T620 246"/><path d="M10 281 Q35 266 65 283 T125 283 T185 282 T245 283 T305 282 T365 283 T425 282 T485 283 T545 282"/></g>${pi(320,185,.82)}${tiger(454,220,.5)}`;
+ if(kind==='storm') content=`<rect width="600" height="340" fill="#263a4d"/>${speed}<path d="M0 0 Q100 5 170 35 Q255 -12 365 38 Q480 3 600 15 V180 Q475 145 380 181 Q250 138 120 183 L0 158Z" fill="#172a3d"/><path d="M0 182 Q100 155 190 185 T390 180 T600 178 V340 H0Z" fill="#28576b"/><g stroke="#d7e4df" stroke-width="3" opacity=".65"><path d="M25 35 L-5 115 M92 10 L58 95 M176 36 L142 119 M270 10 L238 95 M370 22 L337 107 M470 2 L439 88 M560 24 L530 106"/></g><path d="M120 210 Q300 165 485 204 L455 266 Q300 288 145 260Z" fill="#d4bd94" stroke="#0d1926" stroke-width="8"/><path d="M145 228 Q305 258 462 223" fill="none" stroke="#725d48" stroke-width="4"/>${pi(300,180,.85,'reach')}<path d="M412 130 L438 183 L420 211" fill="none" stroke="#dfbd80" stroke-width="5"/>`;
+ if(kind==='dawn') content=`<rect width="600" height="340" fill="#637f87"/><path d="M0 0 H600 V160 Q430 135 300 164 Q160 140 0 165Z" fill="#edbd83"/><circle cx="465" cy="110" r="57" fill="#f7d8a4" opacity=".8"/>${sea}<path d="M0 211 Q120 190 240 214 T480 211 T650 210" stroke="#d7e7d8" stroke-width="3" opacity=".6" fill="none"/>${boat(135,196,1.12)}${pi(310,175,.82)}${tiger(463,224,.54)}`;
+ if(kind==='closepi') content=`<rect width="600" height="340" fill="#1c4051"/>${sea}<path d="M0 0 H600 V110 Q390 130 0 100Z" fill="#244d60"/>${boat(105,230,1.35)}<g transform="translate(330 160) scale(1.7)" stroke="#101a25" stroke-width="5"><path d="M-55 0 Q-72 -50 -22 -74 Q24 -84 50 -38 L45 32 Q4 63 -39 31Z" fill="#a96b4d"/><path d="M-53 -43 Q-38 -91 12 -84 Q49 -72 48 -34 Q5 -49 -33 -23Z" fill="#121a23"/><path d="M-33 -14 Q-12 -26 0 -12 M14 -14 Q31 -25 40 -10" stroke="#f8e9cf" stroke-width="4" fill="none"/><path d="M-8 17 Q8 26 23 14" fill="none" stroke="#432d2c" stroke-width="3"/></g>`;
+ if(kind==='lifeline') content=`<rect width="600" height="340" fill="#244a5c"/>${sea}<path d="M0 155 Q140 122 285 157 T600 147" fill="none" stroke="#e5cda0" stroke-width="2" opacity=".5"/>${boat(115,210,1.5)}<g transform="translate(390 190)" stroke="#101b26" stroke-width="6"><path d="M-60 12 Q-35 -22 5 -12 L48 12 L42 58 L-43 58Z" fill="#e4a957"/><path d="M-33 10 L-8 34 L-20 58 M12 -5 L21 29 L9 57" fill="none" stroke="#172330" stroke-width="9"/><path d="M38 20 Q73 26 77 5" fill="none" stroke="#e4a957" stroke-width="8"/></g>`;
+ if(kind==='ship') content=`<rect width="600" height="340" fill="#a5b2a7"/><circle cx="450" cy="77" r="39" fill="#f5d6a0"/>${sea}<path d="M410 160 L575 160 L552 222 L438 222Z" fill="#172a3b" stroke="#101b28" stroke-width="7"/><path d="M466 160 L466 99 L525 99 L525 160" fill="#dfd1b3" stroke="#101b28" stroke-width="5"/><path d="M480 120 L510 120" stroke="#a24f3f" stroke-width="7"/>${boat(85,220,1.1)}<g stroke="#e9e5d6" stroke-width="2" opacity=".7"><path d="M0 250 Q130 230 260 250 T520 250 T650 250"/></g>`;
+ if(kind==='void') content=`<rect width="600" height="340" fill="#0e2032"/>${sea}<path d="M0 65 Q130 95 255 58 T600 67" fill="none" stroke="#a7c7c6" stroke-width="3" opacity=".3"/>${boat(160,207,1.1)}<g fill="#7bcdbd" opacity=".8"><circle cx="65" cy="250" r="3"/><circle cx="104" cy="282" r="2"/><circle cx="510" cy="265" r="3"/><circle cx="460" cy="304" r="2"/></g><path d="M300 10 L300 160" stroke="#dfc18d" stroke-width="2" opacity=".45"/>`;
+ return `<svg viewBox="0 0 600 340" preserveAspectRatio="xMidYMid slice" role="img">${sky}${content}<rect width="600" height="340" fill="url(#dots${seed})" opacity=".35"/><path d="M0 328 Q160 312 300 330 T600 325" stroke="#e7f0e6" stroke-width="2" fill="none" opacity=".5"/></svg>`;
+}
+
+const scenes = {
+ s1:{chapter:'Capítulo 01 · Supervivencia',title:'Después del rugido',subtitle:'El bote salvavidas · Mar abierto · Noche de tormenta',count:'ESCENA 01',decision:'¿Cuál será tu primera prioridad?',intro:'Pi apenas puede mantenerse a flote. Tiene segundos para decidir cómo subir y dónde colocarse.',panels:[
+  {shot:'PLANO GENERAL',art:'horizon',caption:'El carguero ya no existe.',text:'El Pacífico se extiende alrededor de un bote diminuto. Pi bracea entre los restos del naufragio.',sound:'¡CRAAASH!'},
+  {shot:'PRIMER PLANO',art:'closepi',text:'Sus dedos encuentran el borde de madera. Tiene frío, la garganta arde y apenas le quedan fuerzas.',thought:'No mires atrás. Respira. Una vez más.'},
+  {shot:'PLANO PICADO',art:'animals',caption:'No está solo.',text:'Una cebra yace herida. La hiena recorre la cubierta. Orange Juice, la orangutana, observa a la defensiva.',sound:'GRRR…'},
+  {shot:'CONTRAPICADO',art:'tarp',caption:'Algo se mueve bajo la lona.',text:'La lona se hincha y vuelve a caer. Pi recuerda una regla del zoológico: nunca confundas silencio con ausencia.',thought:'¿Qué más ha sobrevivido al naufragio?'}
+ ],choices:[
+  {title:'Buscar una zona elevada y segura',desc:'Subir sin acercarte a los animales ni a la lona. Prioriza observar antes de actuar.',effect:{resolve:1,energy:-1,danger:-1,insight:1},next:'watch',label:'Me mantuve lejos de la lona'},
+  {title:'Ayudar a la cebra herida',desc:'Usar parte de tu ropa para contener la herida. Puede darte tiempo… o acercarte al peligro.',effect:{compassion:2,trust:1,energy:-1,danger:1},next:'animals',label:'Intenté ayudar a la cebra'},
+  {title:'Recuperar la caja de provisiones',desc:'Aprovechar el caos para alcanzar el compartimento de emergencia antes de que se aleje.',effect:{food:1,water:1,supplies:1,energy:-1,danger:1},next:'supplies',label:'Fui a por las provisiones'}
+ ],summary:()=>`Pi está empapado y exhausto. Richard Parker sigue oculto bajo la lona; el resto de animales está alterado. Agua y comida son escasas, y la tormenta todavía no ha terminado.`},
+ watch:{chapter:'Capítulo 02 · Mantener la distancia',title:'El espacio entre dos mundos',subtitle:'Un bote demasiado pequeño para tantos supervivientes',count:'ESCENA 02-A',decision:'¿Cómo vas a protegerte?',intro:'Desde un extremo del bote, Pi intenta convertir el miedo en un plan. Cada movimiento puede llamar la atención del tigre.',panels:[
+  {shot:'PLANO DETALLE',art:'water',text:'Pi encuentra un remo astillado y una cuerda húmeda. No es mucho, pero puede servir para mantener una separación.'},
+  {shot:'PLANO MEDIO',art:'closepi',text:'Mira la lona sin acercarse. El movimiento que hay debajo es pesado, lento, inconfundible.',thought:'Primero necesito entender el bote.'},
+  {shot:'PLANO GENERAL',art:'tarp',caption:'La lona vuelve a levantarse.',text:'Una sombra rayada cruza la tela. Pi retrocede sin hacer ruido.',sound:'FSSSH…'}
+ ],choices:[
+  {title:'Improvisar una pequeña balsa',desc:'Atar el remo y algunas piezas flotantes para crear una zona de separación.',effect:{resolve:2,energy:-1,danger:-1,supplies:1},flag:{raft:true},label:'Improvisé una balsa'},
+  {title:'Observar al tigre sin provocarlo',desc:'Estudiar sus movimientos y recordar lo aprendido en el zoológico.',effect:{insight:2,resolve:1,energy:-1},label:'Observé sus movimientos'},
+  {title:'Buscar el compartimento de emergencia',desc:'Arriesgarte a cruzar parte del bote para conseguir agua y comida.',effect:{water:1,food:1,supplies:1,danger:1,energy:-1},label:'Busqué el compartimento'}
+ ],summary:()=>`Pi ha ganado algo de perspectiva, pero el peligro sigue a pocos metros. ${state.route==='watch'?'Ha decidido observar antes de actuar.':''} La lona se mueve con cada balanceo del bote.`},
+ animals:{chapter:'Capítulo 02 · Una vida frente a otra',title:'El precio de la compasión',subtitle:'La cubierta · Lluvia fina · Animales heridos y asustados',count:'ESCENA 02-B',decision:'¿A quién ayudas primero?',intro:'La cebra no puede levantarse. La orangutana no aparta la mirada de la hiena. Pi debe decidir cuánto riesgo puede asumir.',panels:[
+  {shot:'PLANO DETALLE',art:'animals',text:'La cebra respira con dificultad. Su pata tiembla cada vez que una ola golpea el casco.'},
+  {shot:'PRIMER PLANO',art:'closepi',text:'Pi se arrodilla, pero mantiene un ojo en la hiena. La compasión no elimina el peligro.',thought:'No puedo salvar a todos si me convierto en otra víctima.'},
+  {shot:'PLANO AMERICANO',art:'tarp',caption:'La orangutana se incorpora.',text:'Orange Juice muestra los dientes y golpea la lona con una mano. La hiena se detiene, expectante.',sound:'¡THUMP!'}
+ ],choices:[
+  {title:'Vendar la pata de la cebra',desc:'Usar tela y trabajar deprisa, aceptando que la hiena puede acercarse.',effect:{compassion:2,trust:1,energy:-1,danger:1},label:'Vendé a la cebra'},
+  {title:'Proteger a la orangutana',desc:'Interponerte con el remo para darle espacio y frenar a la hiena.',effect:{resolve:1,compassion:1,energy:-1,danger:1,trust:1},label:'Protegí a la orangutana'},
+  {title:'Retirarte y buscar refugio',desc:'No intervenir todavía. Necesitas conservar fuerzas para sobrevivir.',effect:{energy:1,danger:-1,compassion:-1},label:'Me retiré para conservar fuerzas'}
+ ],summary:()=>`Pi ha tenido que elegir entre ayudar y protegerse. La cebra sigue herida, la orangutana está a la defensiva y la hiena continúa siendo una amenaza.`},
+ supplies:{chapter:'Capítulo 02 · Lo que queda',title:'Una caja entre las olas',subtitle:'El compartimento de emergencia · Cubierta resbaladiza',count:'ESCENA 02-C',decision:'¿Cómo consigues las provisiones?',intro:'La caja golpea contra el costado del bote. Pi alcanza a ver botellas y paquetes dentro, pero la hiena también ha reparado en el movimiento.',panels:[
+  {shot:'PLANO DETALLE',art:'water',text:'Una botella rueda bajo un banco. Pi la atrapa antes de que vuelva al mar.',sound:'CLAC'},
+  {shot:'PLANO PICADO',art:'animals',text:'La hiena baja la cabeza. No aparta los ojos de la comida. La cebra se encoge.'},
+  {shot:'PRIMER PLANO',art:'closepi',text:'Pi aprieta el remo con ambas manos. La caja parece estar a un solo movimiento de distancia.',thought:'No es comida todavía. Es una oportunidad.'}
+ ],choices:[
+  {title:'Arrastrar la caja con el remo',desc:'Mantener el cuerpo lejos del centro del bote y acercarla poco a poco.',effect:{food:1,water:1,supplies:1,resolve:1,energy:-1},label:'Arrastré la caja con el remo'},
+  {title:'Lanzar un paquete lejos de ti',desc:'Distraer a la hiena para alejarla de la caja. Gastarás parte de la comida.',effect:{food:-1,danger:-2,resolve:1,energy:-1},label:'Usé comida para distraer a la hiena'},
+  {title:'Golpear el casco y hacer ruido',desc:'Intentar que la hiena retroceda. La reacción de los demás animales es imprevisible.',effect:{danger:2,resolve:1,energy:-1,insight:1},label:'Hice ruido para ahuyentarla'}
+ ],summary:()=>`Pi ha conseguido o intentado conseguir provisiones. El ruido y el olor de la comida han alterado a los animales. La noche cae sobre el bote.`},
+ night:{chapter:'Capítulo 03 · La primera noche',title:'El hambre no duerme',subtitle:'Medianoche · Lluvia detenida · Un mar negro bajo las estrellas',count:'ESCENA 03',decision:'¿Cómo repartirás lo que queda?',intro:'El oleaje ha bajado. Por primera vez, Pi puede pensar. Pero la oscuridad transforma cada sonido en una amenaza.',panels:[
+  {shot:'PLANO GENERAL',art:'night',caption:'La noche enciende el agua.',text:'Pequeños destellos bioluminiscentes dibujan las olas. La belleza del océano no lo hace menos inmenso.'},
+  {shot:'PLANO DETALLE',art:'water',text:'Pi cuenta las botellas y los paquetes. No sabe cuánto tardará el rescate, así que cada ración importa.'},
+  {shot:'PRIMER PLANO',art:'tarp',text:'Al otro lado de la lona, una respiración profunda acompasa el movimiento del bote.',thought:'No puedo vivir pendiente de cada ruido. Necesito una rutina.'}
+ ],choices:[
+  {title:'Racionar con disciplina',desc:'Medir agua y comida para que duren. La disciplina exige soportar el hambre.',effect:{food:-1,water:-1,resolve:2,energy:-1},label:'Establecí raciones estrictas'},
+  {title:'Compartir una pequeña ración',desc:'Ofrecer algo a los animales más vulnerables. Puede reducir el miedo, pero los recursos bajan.',effect:{food:-1,water:-1,trust:2,compassion:2},label:'Compartí una pequeña ración'},
+  {title:'Guardar todo y mantener distancia',desc:'No gastar nada esta noche. Evitar el contacto y observar desde tu rincón.',effect:{resolve:1,danger:-1,trust:-1},label:'Guardé las provisiones'}
+ ],summary:()=>`La oscuridad cubre el bote. Pi intenta conservar energía y recursos. Richard Parker permanece bajo la lona, pero su presencia condiciona cada movimiento.`},
+ storm:{chapter:'Capítulo 04 · El Pacífico despierta',title:'El cielo se rompe',subtitle:'Madrugada · Viento cruzado · Olas por encima de la borda',count:'ESCENA 04',decision:'La tormenta golpea. ¿Qué salvas?',intro:'El viento se levanta sin aviso. El bote se inclina y las provisiones empiezan a deslizarse. No hay tiempo para protegerlo todo.',panels:[
+  {shot:'PLANO GENERAL',art:'storm',caption:'El mar se alza como una pared.',text:'Una ola cubre la cubierta. Pi se aferra a una cuerda mientras el bote cae por la pendiente de agua.',sound:'¡KRAAASH!'},
+  {shot:'PLANO DETALLE',art:'water',text:'Una botella escapa de la caja. La cuerda quema las manos de Pi. El agua dulce está a punto de perderse.'},
+  {shot:'CONTRAPICADO',art:'tarp',text:'Richard Parker sale parcialmente de su escondite para buscar el lado más protegido del bote. Su fuerza parece imposible.',thought:'No es el único que intenta sobrevivir.'}
+ ],choices:[
+  {title:'Asegurar tu cuerpo y la caja',desc:'Atarte al banco y sujetar las provisiones. Es la opción más segura, pero no recuperarás lo que caiga.',effect:{resolve:1,energy:-1,danger:-1,supplies:1},label:'Aseguré el cuerpo y la caja'},
+  {title:'Lanzarte a por el agua',desc:'Intentar recuperar la botella antes de que se pierda. Un movimiento arriesgado.',effect:{water:1,energy:-2,danger:1},label:'Me arriesgué por el agua'},
+  {title:'Observar dónde se refugia el tigre',desc:'Usar su reacción para anticipar el movimiento de las olas y buscar un lugar protegido.',effect:{insight:2,trust:1,danger:-1,energy:-1},label:'Observé al tigre durante la tormenta'}
+ ],summary:()=>`La tormenta ha dejado a Pi temblando y al bote empapado. ${state.water>1?'Aún queda algo de agua potable.':'El agua dulce empieza a ser crítica.'} Richard Parker busca refugio, no contacto.`},
+ dawn:{chapter:'Capítulo 05 · Después de la tormenta',title:'Un amanecer prestado',subtitle:'Amanecer · El horizonte vuelve a ser visible',count:'ESCENA 05',decision:'¿Qué estrategia seguirás ahora?',intro:'El temporal se aleja. El bote ha resistido, aunque nada vuelve a estar en su sitio. Pi entiende que sobrevivir no será una sola hazaña, sino una suma de decisiones.',panels:[
+  {shot:'PLANO GENERAL',art:'dawn',caption:'El sol aparece entre las nubes.',text:'La luz descubre el agua turbia, las piezas sueltas y las marcas de la noche. El horizonte parece tan lejano como antes.'},
+  {shot:'PLANO MEDIO',art:'closepi',text:'Pi comprueba sus manos. Le tiemblan, pero todavía puede trabajar. La fatiga pesa más que el miedo.'},
+  {shot:'PLANO DETALLE',art:'tarp',text:'Desde la lona llegan dos ojos atentos. Por primera vez, Pi no ve solo una amenaza: ve a otro ser vivo atrapado en el mismo bote.',thought:'La distancia también puede ser una forma de respeto.'}
+ ],choices:[
+  {title:'Construir una balsa de separación',desc:'Usar cuerda y materiales para crear una plataforma auxiliar y mantener un límite físico.',effect:{supplies:-1,resolve:2,energy:-1,danger:-1},flag:{raft:true},label:'Construí una balsa auxiliar'},
+  {title:'Establecer señales y territorio',desc:'Marcar una zona segura y mantener una rutina clara sin acercarte al tigre.',effect:{resolve:1,insight:1,danger:-1,energy:-1},label:'Establecí límites y señales'},
+  {title:'Compartir agua y calma',desc:'Dejar una pequeña cantidad accesible a los animales, si puedes hacerlo sin exponerte.',effect:{water:-1,trust:2,compassion:1},label:'Compartí agua con cautela'}
+ ],summary:()=>`Amanece. Pi está agotado, pero ha aprendido algo del bote y de sus ocupantes. La cantidad de agua, comida y material disponible determinará cuánto puede arriesgar.`},
+ final:{chapter:'Capítulo 06 · Elegir cómo vivir',title:'El horizonte no responde',subtitle:'Días después · Mar abierto · Una decisión que define el viaje',count:'ESCENA 06',decision:'¿Qué camino elegirá Pi?',intro:'El tiempo ha pasado. El bote ya no es solo un lugar de peligro: es un pequeño mundo con reglas, rutinas y límites. Ahora Pi debe decidir qué significa sobrevivir.',panels:[
+  {shot:'PLANO GENERAL',art:'horizon',text:'El océano parece tranquilo. El bote avanza sin rumbo visible, empujado por corrientes que Pi no puede controlar.'},
+  {shot:'PRIMER PLANO',art:'closepi',text:'Pi mira sus manos, las provisiones y el espacio que lo separa de la lona. Ha cambiado: ya no espera que el miedo desaparezca.',thought:'Puedo elegir qué hacer con él.'},
+  {shot:'PLANO CONTRAPICADO',art:'tarp',text:'Richard Parker levanta la cabeza. Sus ojos se encuentran con los de Pi durante un instante. No hay promesas, solo atención.'}
+ ],choices:[
+  {title:'Mantener el plan de supervivencia',desc:'Conservar distancias, seguir las raciones y esperar una oportunidad de rescate.',ending:'pragmatic',label:'Elegí la supervivencia pragmática'},
+  {title:'Aceptar una convivencia tensa',desc:'Mantener una rutina compartida, sin olvidar nunca la naturaleza salvaje del tigre.',ending:'bond',label:'Elegí convivir con Richard Parker'},
+  {title:'Dejarse guiar por el océano',desc:'Soltar parte del control, observar las corrientes y aceptar que no todas las respuestas dependen de ti.',ending:'reflective',label:'Elegí confiar en el viaje'}
+ ],summary:()=>`Pi ha llegado al último dilema. ${state.trust>=3?'Entre él y Richard Parker existe una cautelosa familiaridad.':'La distancia entre Pi y Richard Parker sigue siendo una frontera necesaria.'} El desenlace dependerá también de los recursos y la energía que haya conservado.`}
+};
+
+const endings = {
+ pragmatic:{eyebrow:'FINAL 01 · SUPERVIVENCIA PRAGMÁTICA',title:'La disciplina mantiene el rumbo',art:'ship',body:'Pi no confunde la esperanza con un plan. Mantiene sus rutinas, conserva la distancia y administra cada recurso. Richard Parker sigue siendo imprevisible, pero Pi ha aprendido a leer sus señales sin bajar la guardia. Cuando una silueta aparece en el horizonte, Pi tiene fuerzas para hacerse ver. No ha vencido al océano: ha resistido lo suficiente para que alguien lo encuentre.',thought:'Sobrevivir no siempre significa dominar. A veces significa no cometer el mismo error dos veces.'},
+ bond:{eyebrow:'FINAL 02 · VÍNCULO TENSO',title:'Una frontera compartida',art:'dawn',body:'Pi construye una convivencia extraña con Richard Parker: rutina, distancia y una atención constante. Nunca olvida que el tigre no es una mascota ni un compañero humano. Sin embargo, ambos aprenden a reconocer los movimientos del otro. El miedo no desaparece; cambia de forma. En el bote, esa frágil comprensión se convierte en una manera de seguir adelante.',thought:'No necesito que seas como yo para reconocer que también quieres vivir.'},
+ reflective:{eyebrow:'FINAL 03 · GIRO INTROSPECTIVO',title:'El mar dentro de uno mismo',art:'void',body:'Pi deja de interpretar cada ola como una respuesta y cada silencio como una amenaza. Sigue cuidando sus recursos, pero acepta que hay cosas que no puede controlar. El océano se vuelve un espejo inmenso: refleja su pérdida, su miedo y también la voluntad de seguir respirando. No sabe qué encontrará al final, pero por primera vez no necesita imaginarlo todo.',thought:'Quizá la esperanza no sea saber adónde vas, sino decidir que todavía merece la pena avanzar.'},
+ exhausted:{eyebrow:'FINAL 04 · DESGASTE EXTREMO',title:'Cuando el cuerpo dice basta',art:'horizon',body:'Pi ha intentado resistir, pero el hambre, la sed y el cansancio han ido reduciendo sus opciones. Las decisiones tomadas con buenas intenciones no siempre bastan cuando los recursos se agotan. Se aferra al borde del bote y mira un horizonte que no ofrece garantías. La historia queda suspendida en ese instante: no sabemos si llegará ayuda, solo que Pi ha llegado más lejos de lo que creyó posible.',thought:'Un día más. Solo necesito encontrar fuerzas para un día más.'},
+ tragic:{eyebrow:'FINAL 05 · FINAL TRÁGICO Y AMBIGUO',title:'El coste de olvidar la distancia',art:'void',body:'Pi quiso convertir la confianza en una respuesta definitiva. Pero Richard Parker sigue siendo un tigre: majestuoso, vulnerable a su manera y peligroso. Un instante de descuido basta para que el equilibrio del bote se rompa. El relato no muestra más. Queda el rugido, el agua oscura y una pregunta sin resolver sobre el límite entre la compasión y el instinto.',thought:'Respetar la vida también significa respetar aquello que no podemos domesticar.'}
+};
+
+function showToast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');clearTimeout(showToast.timer);showToast.timer=setTimeout(()=>t.classList.remove('show'),2100)}
+function playTone(freq=440,duration=.11){if(!soundOn)return;try{audioContext=audioContext||new(window.AudioContext||window.webkitAudioContext)();const osc=audioContext.createOscillator(),gain=audioContext.createGain();osc.type='sine';osc.frequency.value=freq;gain.gain.setValueAtTime(.035,audioContext.currentTime);gain.gain.exponentialRampToValueAtTime(.001,audioContext.currentTime+duration);osc.connect(gain);gain.connect(audioContext.destination);osc.start();osc.stop(audioContext.currentTime+duration)}catch(e){}}
+function setView(which){$('introScreen').classList.toggle('hidden',which!=='intro');$('gameScreen').classList.toggle('hidden',which!=='game');$('endingScreen').classList.toggle('hidden',which!=='ending')}
+function startGame(){state=initialState();setView('game');renderScene();window.scrollTo({top:0,behavior:'smooth'});playTone(360,.2)}
+function applyEffect(effect={}){for(const [k,v] of Object.entries(effect)){if(!(k in state))continue;state[k]=clamp(state[k]+v)} }
+function renderStats(){
+ const stats=[['Agua','water','💧'],['Comida','food','◉'],['Energía','energy','⚡'],['Confianza','trust','◇'],['Determinación','resolve','✦'],['Peligro','danger','!']];
+ $('statsPanel').innerHTML=stats.map(([name,key,icon])=>`<div class="stat"><div class="stat-top"><span>${icon} ${name}</span><span>${state[key]}/5</span></div><div class="meter"><i style="width:${state[key]*20}%"></i></div></div>`).join('');
+ let c='Consciente, empapado y agotado.';if(state.energy<=1)c='Muy debilitado; necesita descansar pronto.';else if(state.energy>=4)c='Cansado, pero todavía tiene fuerzas.';else if(state.resolve>=4)c='Físicamente cansado, mentalmente decidido.';
+ $('piCondition').textContent=c;
+ $('logList').innerHTML=state.log.length?state.log.slice(-5).reverse().map((entry,i)=>`<div class="log-entry"><strong>DECISIÓN ${state.log.length-i}</strong>${escapeHtml(entry)}</div>`).join(''):'<div class="empty-log">Tus decisiones aparecerán aquí.</div>';
+}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function renderScene(){
+ const scene=scenes[state.scene];if(!scene){finishGame('exhausted');return}
+ $('sceneEyebrow').textContent=scene.chapter;$('sceneTitle').textContent=scene.title;$('sceneSubtitle').textContent=scene.subtitle;$('sceneCount').textContent=scene.count;
+ $('comicGrid').innerHTML=scene.panels.map((p,i)=>`<article class="panel"><div class="panel-art">${drawArt(p.art,state.turn*10+i)}<div class="panel-meta">${p.shot}</div><div class="panel-number">${i+1}</div>${p.caption?`<div class="caption ${i%2?'right':''}">${p.caption}</div>`:''}${p.sound?`<div class="sfx">${p.sound}</div>`:''}</div><div class="panel-copy">${p.thought?'<span class="quote">“</span>':''}<p class="${p.thought?'thought':''}">${p.thought||p.text}</p></div></article>`).join('');
+ $('decisionTitle').textContent=scene.decision;$('decisionIntro').textContent=scene.intro;
+ $('choices').innerHTML=scene.choices.map((choice,i)=>`<button class="choice" type="button" data-choice="${i}"><span class="choice-no">OPCIÓN 0${i+1}</span><strong>${choice.title}</strong><span>${choice.desc}</span></button>`).join('');
+ [...$('choices').querySelectorAll('button')].forEach(btn=>btn.addEventListener('click',()=>choose(Number(btn.dataset.choice))));
+ $('statusSummary').textContent=scene.summary();renderStats();
+}
+function choose(index){
+ const scene=scenes[state.scene],choice=scene.choices[index];if(!choice)return;
+ if(choice.ending){state.log.push(choice.label);finishGame(resolveEnding(choice.ending));playTone(620,.2);return}
+ applyEffect(choice.effect);if(choice.flag)Object.assign(state,choice.flag);state.log.push(choice.label);state.route=state.route||choice.next;state.scene=choice.next;state.turn++;playTone(520,.12);renderScene();window.scrollTo({top:0,behavior:'smooth'});
+}
+function resolveEnding(chosen){
+ if(chosen==='pragmatic'){
+   if(state.resolve>=4&&state.energy>=2&&(state.water+state.food)>=3)return 'pragmatic';
+   if(state.energy<=1||state.water<=1||state.food<=1)return 'exhausted';
+   return 'reflective';
+ }
+ if(chosen==='bond'){
+   if(state.trust>=4&&state.danger<=3&&state.energy>=1)return 'bond';
+   if(state.danger>=4||state.trust<=1)return 'tragic';
+   return 'reflective';
+ }
+ if(chosen==='reflective'){
+   if(state.insight>=3&&state.energy>=1)return 'reflective';
+   if(state.energy<=1||state.water<=1)return 'exhausted';
+   return 'reflective';
+ }
+ return chosen;
+}
+function finishGame(key){
+ const end=endings[key]||endings.reflective;
+ setView('ending');
+ $('endingScreen').innerHTML=`<div class="ending"><div class="ending-art">${drawArt(end.art,99)}</div><div class="ending-copy"><div class="ending-label">${end.eyebrow}</div><h2>${end.title}</h2><p>${end.body}</p><p><em>${end.thought}</em></p><div class="ending-stats"><span>Agua ${state.water}/5</span><span>Comida ${state.food}/5</span><span>Energía ${state.energy}/5</span><span>Confianza ${state.trust}/5</span></div><button class="primary-btn" id="againBtn" type="button">Volver a comenzar ↺</button></div></div><div class="side-card" style="margin-top:15px"><div class="side-title">Bitácora final</div><div class="log-list">${state.log.map((entry,i)=>`<div class="log-entry"><strong>DECISIÓN ${i+1}</strong>${escapeHtml(entry)}</div>`).join('')}</div></div>`;
+ $('againBtn').addEventListener('click',startGame);window.scrollTo({top:0,behavior:'smooth'});
+}
+$('startBtn').addEventListener('click',startGame);$('restartTop').addEventListener('click',()=>{if(!$('introScreen').classList.contains('hidden')){startGame();return}startGame();showToast('La travesía ha comenzado de nuevo.')});
+$('soundBtn').addEventListener('click',()=>{soundOn=!soundOn;$('soundBtn').textContent=soundOn?'♫ Sonido: encendido':'♫ Sonido: apagado';$('soundBtn').setAttribute('aria-pressed',String(soundOn));if(soundOn)playTone(540,.18)});
+</script>
+</body>
+</html>

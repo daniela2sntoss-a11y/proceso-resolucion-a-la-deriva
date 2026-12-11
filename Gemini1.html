@@ -1,0 +1,1831 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LA VIDA DE PI: CRÓNICAS DEL PACÍFICO (Edición Manga)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Comic+Neue:ital,wght@0,400;0,700;1,700&family=Noto+Sans+JP:wght@700;900&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #0f1115;
+      --paper: #f7f4eb;
+      --accent-orange: #ff5e1a;
+      --accent-teal: #0ea5e9;
+      --accent-crimson: #dc2626;
+    }
+
+    body {
+      font-family: 'Comic Neue', cursive, sans-serif;
+      background-color: #12141a;
+      color: var(--ink);
+      overflow-x: hidden;
+      transition: background 0.7s ease;
+    }
+
+    /* Paletas dinámicas según el clima / atmósfera de la escena */
+    body.theme-prologue {
+      background: radial-gradient(circle at top, #292524 0%, #0c0a09 100%);
+    }
+    body.theme-storm {
+      background: linear-gradient(180deg, #090d16 0%, #1e293b 55%, #020617 100%);
+    }
+    body.theme-calm {
+      background: linear-gradient(180deg, #0369a1 0%, #0284c7 45%, #0f172a 100%);
+    }
+    body.theme-scorching {
+      background: linear-gradient(180deg, #b45309 0%, #ea580c 45%, #1c1917 100%);
+    }
+    body.theme-biolum {
+      background: radial-gradient(circle at 50% 30%, #064e3b 0%, #0f172a 60%, #020617 100%);
+    }
+    body.theme-ending {
+      background: linear-gradient(180deg, #18181b 0%, #09090b 100%);
+    }
+
+    /* Tipografías Manga */
+    .font-manga-title {
+      font-family: 'Bangers', 'Oswald', sans-serif;
+      letter-spacing: 0.06em;
+    }
+    .font-manga-hud {
+      font-family: 'Oswald', sans-serif;
+      letter-spacing: 0.04em;
+    }
+    .font-katakana {
+      font-family: 'Noto Sans JP', sans-serif;
+    }
+
+    /* Trama de semitonos (Screentone) */
+    .screentone {
+      background-image: radial-gradient(rgba(15, 17, 21, 0.16) 1.25px, transparent 1.25px);
+      background-size: 7px 7px;
+    }
+    .screentone-heavy {
+      background-image: radial-gradient(rgba(15, 17, 21, 0.35) 1.6px, transparent 1.6px);
+      background-size: 5px 5px;
+    }
+
+    /* Viñeta Manga con bordes de tinta gruesa y sombra sólida */
+    .manga-panel {
+      background-color: var(--paper);
+      border: 4px solid var(--ink);
+      box-shadow: 7px 7px 0px rgba(0, 0, 0, 0.85);
+      position: relative;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .manga-panel:hover {
+      transform: translateY(-2px);
+      box-shadow: 9px 9px 0px rgba(0, 0, 0, 0.92);
+    }
+
+    /* Bocadillo de pensamiento / diálogo */
+    .speech-bubble {
+      background: #ffffff;
+      border: 3px solid var(--ink);
+      border-radius: 18px;
+      position: relative;
+      box-shadow: 3px 3px 0px var(--ink);
+    }
+    .thought-bubble {
+      background: #f8fafc;
+      border: 2.5px dashed var(--ink);
+      border-radius: 22px;
+      position: relative;
+      box-shadow: 3px 3px 0px rgba(15, 17, 21, 0.5);
+    }
+    .narrator-box {
+      background: #fef9c3;
+      border: 3px solid var(--ink);
+      box-shadow: 4px 4px 0px var(--ink);
+    }
+
+    /* Onomatopeya estilo manga */
+    .sfx-text {
+      font-family: 'Bangers', sans-serif;
+      color: #ffffff;
+      -webkit-text-stroke: 2px #0f1115;
+      text-shadow: 4px 4px 0px #0f1115;
+      letter-spacing: 0.08em;
+    }
+    .sfx-red {
+      color: #ff3b30;
+      -webkit-text-stroke: 2px #0f1115;
+      text-shadow: 4px 4px 0px #0f1115;
+    }
+
+    /* Botones estilo Shonen / Manga */
+    .manga-btn {
+      border: 3px solid var(--ink);
+      box-shadow: 5px 5px 0px var(--ink);
+      transition: all 0.15s ease;
+      cursor: pointer;
+    }
+    .manga-btn:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 7px 7px 0px var(--ink);
+    }
+    .manga-btn:active {
+      transform: translate(3px, 3px);
+      box-shadow: 2px 2px 0px var(--ink);
+    }
+
+    /* Animaciones de entrada de viñetas */
+    @keyframes panelSlam {
+      0% {
+        opacity: 0;
+        transform: scale(0.95) translateY(18px);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+    .animate-panel {
+      animation: panelSlam 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes pulseAura {
+      0%, 100% { opacity: 0.85; }
+      50% { opacity: 1; }
+    }
+    .animate-aura {
+      animation: pulseAura 2.5s infinite ease-in-out;
+    }
+
+    /* Scrollbar personalizada */
+    ::-webkit-scrollbar {
+      width: 10px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0f1115;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #ff5e1a;
+      border: 2px solid #0f1115;
+    }
+  </style>
+</head>
+<body class="theme-prologue min-h-screen flex flex-col justify-between selection:bg-orange-500 selection:text-white">
+
+  <!-- BARRA SUPERIOR / CABECERA ESTILO SHONEN -->
+  <header class="sticky top-0 z-40 bg-zinc-950/95 border-b-4 border-black text-white px-3 sm:px-6 py-2.5 shadow-xl backdrop-blur">
+    <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-3">
+        <div class="bg-orange-600 text-black font-manga-title text-xl sm:text-2xl px-2.5 py-0.5 border-2 border-white rotate-[-2deg] shadow">
+          CAPÍTULO OCÉANO
+        </div>
+        <div>
+          <h1 class="font-manga-title text-lg sm:text-2xl tracking-wider text-amber-400 leading-none">
+            LA VIDA DE PI: CRÓNICAS DEL PACÍFICO
+          </h1>
+          <p class="text-[11px] sm:text-xs text-zinc-300 font-manga-hud uppercase tracking-widest">
+            Novela Gráfica Interactiva • Estilo Tinta &amp; Shōnen
+          </p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <span id="header-act-badge" class="hidden sm:inline-block bg-zinc-800 border-2 border-zinc-500 px-3 py-1 text-xs font-manga-hud uppercase text-amber-300 rounded">
+          PRÓLOGO: PONDICHERRY &amp; TSIMTSUM
+        </span>
+        <button id="btn-history" onclick="toggleHistoryModal()" class="manga-btn bg-amber-300 hover:bg-amber-200 text-black font-manga-hud font-bold text-xs sm:text-sm px-3 py-1.5 rounded flex items-center gap-1.5">
+          <span>📜</span>
+          <span>BITÁCORA (<span id="history-count">0</span>)</span>
+        </button>
+        <button onclick="confirmRestart()" class="manga-btn bg-red-600 hover:bg-red-500 text-white font-manga-hud font-bold text-xs sm:text-sm px-3 py-1.5 rounded">
+          ↻ REINICIAR
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- CONTENEDOR PRINCIPAL -->
+  <main id="app-container" class="flex-grow max-w-6xl w-full mx-auto px-3 sm:px-6 py-6 sm:py-8">
+    <!-- El contenido dinámico (Prólogo, Escena actual o Epílogo) se renderiza aquí -->
+  </main>
+
+  <!-- MODAL DE HISTORIAL / BITÁCORA DE DECISIONES -->
+  <div id="history-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="manga-panel screentone max-w-2xl w-full max-h-[85vh] flex flex-col rounded-lg overflow-hidden">
+      <div class="bg-zinc-900 text-white px-5 py-3.5 border-b-4 border-black flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="text-xl">📖</span>
+          <h2 class="font-manga-title text-2xl text-amber-400 tracking-wide">BITÁCORA DE SUPERVIVENCIA DE PI</h2>
+        </div>
+        <button onclick="toggleHistoryModal()" class="bg-red-600 text-white font-bold px-3 py-1 border-2 border-black rounded hover:bg-red-500">✕</button>
+      </div>
+      <div id="history-list" class="p-5 overflow-y-auto space-y-3 text-sm sm:text-base">
+        <p class="text-zinc-600 italic">Aún no has tomado decisiones en alta mar...</p>
+      </div>
+      <div class="bg-zinc-200 px-5 py-3 border-t-4 border-black flex justify-end">
+        <button onclick="toggleHistoryModal()" class="manga-btn bg-zinc-900 text-white font-manga-hud px-5 py-1.5 rounded">CERRAR BITÁCORA</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL DE CONFIRMACIÓN DE REINICIO (Sin usar confirm() nativo) -->
+  <div id="restart-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="manga-panel max-w-md w-full p-6 rounded-lg text-center space-y-4">
+      <div class="inline-block bg-red-600 text-white font-manga-title text-2xl px-4 py-1 border-2 border-black -rotate-1">
+        ¿REBOBINAR EL DESTINO?
+      </div>
+      <p class="font-bold text-zinc-800 text-base">
+        Perderás el progreso de tu travesía actual en el Pacífico y regresarás al Prólogo en Pondicherry.
+      </p>
+      <div class="flex justify-center gap-4 pt-2">
+        <button onclick="closeRestartModal()" class="manga-btn bg-zinc-200 text-black font-manga-hud font-bold px-5 py-2 rounded">
+          CONTINUAR TRAVESÍA
+        </button>
+        <button onclick="restartGame()" class="manga-btn bg-red-600 text-white font-manga-hud font-bold px-5 py-2 rounded">
+          SÍ, REINICIAR
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PIE DE PÁGINA -->
+  <footer class="bg-zinc-950 border-t-4 border-black text-zinc-400 text-center py-3 px-4 text-xs font-manga-hud">
+    <span>LA VIDA DE PI: CRÓNICAS DEL PACÍFICO • EDICIÓN MANGA INTERACTIVA • TODOS LOS CAMINOS CONDUCEN AL HORIZONTE</span>
+  </footer>
+
+  <script>
+    // =========================================================================
+    // MOTOR DE ILUSTRACIONES SVG ESTILO MANGA / ANIME (NARUTO / KISHIMOTO INK)
+    // =========================================================================
+    // Genera composiciones vectoriales dinámicas con tinta negra gruesa, líneas de velocidad,
+    // screentones y expresiones intensas acorde al tipo de plano y escena.
+    function renderMangaIllustration(artType, theme = 'calm') {
+      const palettes = {
+        prologue: { skyTop: '#f59e0b', skyBot: '#78350f', sea: '#1e3a8a', glow: '#fef08a' },
+        storm:    { skyTop: '#0f172a', skyBot: '#334155', sea: '#020617', glow: '#38bdf8' },
+        calm:     { skyTop: '#38bdf8', skyBot: '#bae6fd', sea: '#0369a1', glow: '#ffffff' },
+        scorching:{ skyTop: '#ea580c', skyBot: '#fde047', sea: '#0c4a6e', glow: '#fef9c3' },
+        biolum:   { skyTop: '#020617', skyBot: '#064e3b', sea: '#042f2e', glow: '#2dd4bf' },
+        ending:   { skyTop: '#18181b', skyBot: '#3f3f46', sea: '#09090b', glow: '#f59e0b' }
+      };
+      const pal = palettes[theme] || palettes.calm;
+
+      // Patrones reutilizables de tinta y tramas
+      const defs = `
+        <defs>
+          <linearGradient id="sky-${artType}" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="${pal.skyTop}"/>
+            <stop offset="100%" stop-color="${pal.skyBot}"/>
+          </linearGradient>
+          <linearGradient id="sea-${artType}" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="${pal.sea}"/>
+            <stop offset="100%" stop-color="#05080f"/>
+          </linearGradient>
+          <pattern id="dots-${artType}" width="6" height="6" patternUnits="userSpaceOnUse">
+            <circle cx="2" cy="2" r="1.1" fill="#0f1115" fill-opacity="0.22"/>
+          </pattern>
+          <pattern id="hatch-${artType}" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <line x1="0" y1="0" x2="0" y2="8" stroke="#0f1115" stroke-width="2" stroke-opacity="0.3"/>
+          </pattern>
+        </defs>
+      `;
+
+      // Líneas de velocidad estilo Naruto para escenas de acción/tensión
+      const speedLines = `
+        <g stroke="#0f1115" stroke-width="2.2" opacity="0.65">
+          <line x1="0" y1="0" x2="110" y2="75"/>
+          <line x1="400" y1="0" x2="290" y2="75"/>
+          <line x1="0" y1="220" x2="110" y2="145"/>
+          <line x1="400" y1="220" x2="290" y2="145"/>
+          <line x1="200" y1="0" x2="200" y2="55"/>
+          <line x1="0" y1="110" x2="85" y2="110"/>
+          <line x1="400" y1="110" x2="315" y2="110"/>
+          <line x1="80" y1="0" x2="140" y2="60"/>
+          <line x1="320" y1="0" x2="260" y2="60"/>
+        </g>
+      `;
+
+      // Colección de escenas ilustradas en SVG
+      const scenes = {
+        // PRÓLOGO 1: Pondicherry y el zoológico
+        'prologue-zoo': `
+          <rect width="400" height="220" fill="url(#sky-${artType})"/>
+          <circle cx="310" cy="58" r="34" fill="#fef08a" stroke="#0f1115" stroke-width="3"/>
+          <!-- Silueta templo indio y palmeras -->
+          <path d="M30,170 L55,95 L80,170 Z" fill="#451a03" stroke="#0f1115" stroke-width="3"/>
+          <rect x="42" y="130" width="26" height="40" fill="#78350f" stroke="#0f1115" stroke-width="2.5"/>
+          <path d="M330,175 Q325,115 350,80 M350,80 Q320,75 305,95 M350,80 Q375,70 388,92 M350,80 Q365,98 378,115" fill="none" stroke="#0f1115" stroke-width="4" stroke-linecap="round"/>
+          <!-- Barrotes del recinto -->
+          <g stroke="#0f1115" stroke-width="4">
+            <line x1="120" y1="20" x2="120" y2="210"/>
+            <line x1="165" y1="20" x2="165" y2="210"/>
+            <line x1="210" y1="20" x2="210" y2="210"/>
+            <line x1="255" y1="20" x2="255" y2="210"/>
+          </g>
+          <!-- Joven Pi observando con ojos grandes estilo manga -->
+          <g transform="translate(85, 115)">
+            <path d="M15,95 L22,48 L58,48 L65,95 Z" fill="#f8fafc" stroke="#0f1115" stroke-width="3"/>
+            <circle cx="40" cy="30" r="19" fill="#b4693e" stroke="#0f1115" stroke-width="3"/>
+            <!-- Cabello negro despeinado estilo anime -->
+            <path d="M20,28 Q18,6 42,6 Q64,7 60,29 Q52,16 40,21 Q28,16 20,28 Z" fill="#0f1115"/>
+            <path d="M25,10 L18,2 M40,7 L42,0 M54,10 L63,3" stroke="#0f1115" stroke-width="3" stroke-linecap="round"/>
+            <!-- Ojos expresivos -->
+            <ellipse cx="47" cy="30" rx="4" ry="5" fill="#ffffff" stroke="#0f1115" stroke-width="1.5"/>
+            <circle cx="48" cy="30" r="2.2" fill="#0f1115"/>
+          </g>
+          <!-- Sombra y ojo brillante de Richard Parker tras los barrotes -->
+          <path d="M175,180 Q190,95 250,105 L270,180 Z" fill="#ea580c" stroke="#0f1115" stroke-width="3.5"/>
+          <path d="M195,120 L215,125 M192,138 L220,142 M200,155 L228,158" stroke="#0f1115" stroke-width="4" stroke-linecap="round"/>
+          <polygon points="215,126 229,122 225,133" fill="#facc15" stroke="#0f1115" stroke-width="2"/>
+          <rect width="400" height="220" fill="url(#dots-${artType})"/>
+        `,
+
+        // PRÓLOGO 2: El hundimiento del Tsimtsum
+        'prologue-shipwreck': `
+          <rect width="400" height="220" fill="url(#sky-${artType})"/>
+          <!-- Rayo en el cielo -->
+          <polyline points="85,0 65,65 95,70 60,135" fill="none" stroke="#fef08a" stroke-width="4"/>
+          <!-- Carguero Tsimtsum inclinándose en picado -->
+          <g transform="translate(190, 120) rotate(-32)">
+            <polygon points="-110,-25 115,-25 90,35 -95,35" fill="#7f1d1d" stroke="#0f1115" stroke-width="4"/>
+            <rect x="-80" y="-52" width="130" height="27" fill="#e2e8f0" stroke="#0f1115" stroke-width="3"/>
+            <rect x="-40" y="-75" width="22" height="23" fill="#dc2626" stroke="#0f1115" stroke-width="3"/>
+            <circle cx="-55" cy="-38" r="4" fill="#fef08a"/>
+            <circle cx="-35" cy="-38" r="4" fill="#fef08a"/>
+            <circle cx="-15" cy="-38" r="4" fill="#fef08a"/>
+          </g>
+          <!-- Olas gigantes estilo Hokusai / Manga -->
+          <path d="M0,150 Q65,105 130,155 T270,145 T400,155 L400,220 L0,220 Z" fill="url(#sea-${artType})" stroke="#0f1115" stroke-width="4"/>
+          <path d="M25,145 Q60,115 95,142" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+          <path d="M235,140 Q275,108 310,140" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+          ${speedLines}
+        `,
+
+        // PLANO GENERAL: El bote salvavidas en el caos / horizonte
+        'wide-boat': `
+          <rect width="400" height="220" fill="url(#sky-${artType})"/>
+          <path d="M0,130 Q100,118 200,130 T400,128 L400,220 L0,220 Z" fill="url(#sea-${artType})" stroke="#0f1115" stroke-width="3.5"/>
+          <!-- Bote salvavidas blanco y naranja -->
+          <g transform="translate(200, 142)">
+            <path d="M-125,-12 L125,-12 L98,28 L-98,28 Z" fill="#f8fafc" stroke="#0f1115" stroke-width="4"/>
+            <path d="M-120,-12 L120,-12 L114,2 L-114,2 Z" fill="#ff5e1a" stroke="#0f1115" stroke-width="3"/>
+            <!-- Lona naranja cubriendo la proa -->
+            <path d="M-112,-12 L10,-12 L5,4 L-105,4 Z" fill="#ea580c" stroke="#0f1115" stroke-width="3"/>
+            <!-- Silueta de Pi en popa -->
+            <circle cx="82" cy="-26" r="9" fill="#b4693e" stroke="#0f1115" stroke-width="2.5"/>
+            <path d="M70,-16 L94,-16 L97,-4 L67,-4 Z" fill="#ffffff" stroke="#0f1115" stroke-width="2.5"/>
+          </g>
+          <path d="M40,185 Q90,175 140,185 M250,192 Q310,180 365,192" stroke="#ffffff" stroke-width="2.5" fill="none" opacity="0.7"/>
+          <rect width="400" height="220" fill="url(#dots-${artType})"/>
+        `,
+
+        // PRIMER PLANO DE PI (Expresión estilo Naruto: sudor, ojos intensos, determinación)
+        'pi-closeup': `
+          <rect width="400" height="220" fill="url(#sky-${artType})"/>
+          ${speedLines}
+          <!-- Rostro en primer plano dramático -->
+          <g transform="translate(200, 120)">
+            <!-- Cuello y camisa blanca desgarrada -->
+            <path d="M-45,100 L-32,45 L32,45 L45,100 Z" fill="#9a5833" stroke="#0f1115" stroke-width="3.5"/>
+            <path d="M-75,100 L-45,52 L-15,82 L0,62 L18,84 L46,52 L75,100 Z" fill="#f8fafc" stroke="#0f1115" stroke-width="3.5"/>
+            <!-- Cabeza y mandíbula definida -->
+            <path d="M-48,-35 Q-52,32 0,54 Q52,32 48,-35 Z" fill="#b4693e" stroke="#0f1115" stroke-width="4"/>
+            <!-- Cabello mojado y mechones dinámicos -->
+            <path d="M-54,-22 Q-62,-82 0,-86 Q62,-82 54,-22 L42,-45 L22,-25 L2,-48 L-20,-24 L-38,-44 Z" fill="#0f1115" stroke="#0f1115" stroke-width="3"/>
+            <!-- Cejas fruncidas estilo Kishimoto -->
+            <path d="M-36,-14 L-10,-4" stroke="#0f1115" stroke-width="5" stroke-linecap="round"/>
+            <path d="M36,-14 L10,-4" stroke="#0f1115" stroke-width="5" stroke-linecap="round"/>
+            <!-- Ojos intensos con brillo anime -->
+            <polygon points="-35,-4 -12,-1 -15,10 -33,8" fill="#ffffff" stroke="#0f1115" stroke-width="2.5"/>
+            <circle cx="-23" cy="3" r="4.5" fill="#0f1115"/>
+            <circle cx="-25" cy="1" r="1.5" fill="#ffffff"/>
+            <polygon points="35,-4 12,-1 15,10 33,8" fill="#ffffff" stroke="#0f1115" stroke-width="2.5"/>
+            <circle cx="23" cy="3" r="4.5" fill="#0f1115"/>
+            <circle cx="21" cy="1" r="1.5" fill="#ffffff"/>
+            <!-- Gota de sudor / agua de mar -->
+            <path d="M38,14 Q43,24 38,29 Q33,24 38,14 Z" fill="#7dd3fc" stroke="#0f1115" stroke-width="2"/>
+            <!-- Boca apretada -->
+            <path d="M-14,31 Q0,27 14,31" fill="none" stroke="#0f1115" stroke-width="3.5" stroke-linecap="round"/>
+          </g>
+        `,
+
+        // CONTRAPICADO / PRIMER PLANO DE RICHARD PARKER (Tigre de Bengala imponente)
+        'tiger-roar': `
+          <rect width="400" height="220" fill="#1c1917"/>
+          <rect width="400" height="220" fill="url(#hatch-${artType})"/>
+          ${speedLines}
+          <!-- Cabeza gigante de Richard Parker -->
+          <g transform="translate(200, 115)">
+            <!-- Pelaje y orejas -->
+            <polygon points="-95,-75 -65,-98 -45,-65" fill="#ea580c" stroke="#0f1115" stroke-width="4"/>
+            <polygon points="95,-75 65,-98 45,-65" fill="#ea580c" stroke="#0f1115" stroke-width="4"/>
+            <path d="M-95,-45 Q-115,15 -72,68 L0,92 L72,68 Q115,15 95,-45 Q55,-85 0,-85 Q-55,-85 -95,-45 Z" fill="#f97316" stroke="#0f1115" stroke-width="4.5"/>
+            <!-- Mejillas blancas -->
+            <path d="M-92,5 Q-72,48 -32,55 L-25,18 Z" fill="#f8fafc" stroke="#0f1115" stroke-width="3"/>
+            <path d="M92,5 Q72,48 32,55 L25,18 Z" fill="#f8fafc" stroke="#0f1115" stroke-width="3"/>
+            <!-- Rayas negras icónicas -->
+            <path d="M-22,-76 L0,-62 L22,-76 M-30,-56 L0,-44 L30,-56 M-85,-32 L-52,-22 M85,-32 L52,-22 M-88,-8 L-54,-4 M88,-8 L54,-4" fill="none" stroke="#0f1115" stroke-width="5.5" stroke-linecap="round"/>
+            <!-- Ojos amarillos depredadores -->
+            <polygon points="-55,-18 -22,-8 -28,6 -52,0" fill="#facc15" stroke="#0f1115" stroke-width="3"/>
+            <circle cx="-37" cy="-6" r="4" fill="#0f1115"/>
+            <polygon points="55,-18 22,-8 28,6 52,0" fill="#facc15" stroke="#0f1115" stroke-width="3"/>
+            <circle cx="37" cy="-6" r="4" fill="#0f1115"/>
+            <!-- Hocico y fauces abiertas con colmillos -->
+            <polygon points="-18,16 18,16 0,32" fill="#fda4af" stroke="#0f1115" stroke-width="3"/>
+            <path d="M-36,38 Q0,24 36,38 L28,74 Q0,84 -28,74 Z" fill="#7f1d1d" stroke="#0f1115" stroke-width="3.5"/>
+            <!-- Colmillos afilados -->
+            <polygon points="-26,35 -18,56 -11,36" fill="#ffffff" stroke="#0f1115" stroke-width="2.5"/>
+            <polygon points="26,35 18,56 11,36" fill="#ffffff" stroke="#0f1115" stroke-width="2.5"/>
+            <polygon points="-22,72 -15,54 -9,73" fill="#ffffff" stroke="#0f1115" stroke-width="2"/>
+            <polygon points="22,72 15,54 9,73" fill="#ffffff" stroke="#0f1115" stroke-width="2"/>
+          </g>
+        `,
+
+        // CAOS DE ANIMALES: Hiena, Cebra herida y Orangután Orange Juice
+        'animals-chaos': `
+          <rect width="400" height="220" fill="url(#sky-${artType})"/>
+          <path d="M0,155 L400,155 L400,220 L0,220 Z" fill="#f8fafc" stroke="#0f1115" stroke-width="4"/>
+          <!-- Cebra caída a la izquierda con rayas -->
+          <g transform="translate(75, 130)">
+            <ellipse cx="0" cy="18" rx="46" ry="24" fill="#ffffff" stroke="#0f1115" stroke-width="3.5"/>
+            <path d="M-25,-2 L-18,38 M-8,-5 L-2,40 M10,-4 L15,38 M26,2 L28,32" stroke="#0f1115" stroke-width="5"/>
+            <path d="M32,8 L55,-20 L70,-12 L48,18 Z" fill="#ffffff" stroke="#0f1115" stroke-width="3"/>
+          </g>
+          <!-- Hiena manchada agresiva en el centro -->
+          <g transform="translate(205, 118)">
+            <path d="M-45,35 L-35,-12 L18,-18 L48,35 Z" fill="#a16207" stroke="#0f1115" stroke-width="3.5"/>
+            <circle cx="-15" cy="8" r="4" fill="#0f1115"/>
+            <circle cx="5" cy="2" r="4.5" fill="#0f1115"/>
+            <circle cx="20" cy="16" r="4" fill="#0f1115"/>
+            <!-- Cabeza hiena gruñendo -->
+            <path d="M-55,-8 L-28,-32 L-10,-8 L-32,12 Z" fill="#854d0e" stroke="#0f1115" stroke-width="3"/>
+            <polygon points="-52,-4 -65,4 -46,8" fill="#ffffff" stroke="#0f1115" stroke-width="2"/>
+            <circle cx="-38" cy="-14" r="3" fill="#ef4444"/>
+          </g>
+          <!-- Orangután Orange Juice a la derecha en postura defensiva -->
+          <g transform="translate(325, 105)">
+            <path d="M-35,50 Q-42,-15 0,-22 Q42,-15 35,50 Z" fill="#c2410c" stroke="#0f1115" stroke-width="3.5"/>
+            <circle cx="0" cy="-24" r="18" fill="#9a3412" stroke="#0f1115" stroke-width="3"/>
+            <circle cx="0" cy="-21" r="11" fill="#451a03"/>
+            <circle cx="-4" cy="-23" r="2.2" fill="#ffffff"/>
+            <circle cx="4" cy="-23" r="2.2" fill="#ffffff"/>
+            <path d="M-35,5 L-62,-18 M35,5 L58,-15" stroke="#c2410c" stroke-width="10" stroke-linecap="round"/>
+            <path d="M-35,5 L-62,-18 M35,5 L58,-15" stroke="#0f1115" stroke-width="3" stroke-linecap="round"/>
+          </g>
+          ${speedLines}
+        `,
+
+        // PLANO DETALLE: Raciones, silbato, latas de agua y manual de supervivencia
+        'detail-supplies': `
+          <rect width="400" height="220" fill="#fed7aa"/>
+          <rect width="400" height="220" fill="url(#dots-${artType})"/>
+          <!-- Taquilla metálica abierta del bote -->
+          <rect x="45" y="25" width="310" height="170" rx="8" fill="#475569" stroke="#0f1115" stroke-width="4"/>
+          <rect x="60" y="40" width="280" height="140" fill="#1e293b" stroke="#0f1115" stroke-width="3"/>
+          <!-- Latas de agua potable -->
+          <g transform="translate(95, 75)">
+            <rect x="0" y="0" width="46" height="68" rx="4" fill="#38bdf8" stroke="#0f1115" stroke-width="3"/>
+            <text x="23" y="38" text-anchor="middle" font-family="Oswald" font-weight="bold" font-size="13" fill="#0f1115">AGUA</text>
+            <rect x="56" y="0" width="46" height="68" rx="4" fill="#38bdf8" stroke="#0f1115" stroke-width="3"/>
+            <text x="79" y="38" text-anchor="middle" font-family="Oswald" font-weight="bold" font-size="13" fill="#0f1115">AGUA</text>
+          </g>
+          <!-- Galletas de emergencia y silbato brillante -->
+          <rect x="215" y="85" width="95" height="58" rx="4" fill="#facc15" stroke="#0f1115" stroke-width="3"/>
+          <text x="262" y="118" text-anchor="middle" font-family="Oswald" font-weight="bold" font-size="12" fill="#0f1115">RACIONES</text>
+          <!-- Silbato naranja en primer plano con destello -->
+          <g transform="translate(260, 56)">
+            <circle cx="0" cy="0" r="14" fill="#ff5e1a" stroke="#0f1115" stroke-width="3"/>
+            <rect x="-26" y="-6" width="24" height="12" fill="#ff5e1a" stroke="#0f1115" stroke-width="3"/>
+            <path d="M18,-18 L28,-28 M22,-4 L35,-6 M14,-22 L16,-35" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+          </g>
+        `,
+
+        // BALSA SECUNDARIA ATADA AL BOTE
+        'raft-build': `
+          <rect width="400" height="220" fill="url(#sky-${artType})"/>
+          <path d="M0,125 Q100,115 200,125 T400,125 L400,220 L0,220 Z" fill="url(#sea-${artType})" stroke="#0f1115" stroke-width="3.5"/>
+          <!-- Bote principal a la izquierda con Richard Parker vigilando -->
+          <path d="M0,112 L135,112 L115,152 L0,152 Z" fill="#f8fafc" stroke="#0f1115" stroke-width="4"/>
+          <path d="M0,112 L135,112 L130,124 L0,124 Z" fill="#ff5e1a" stroke="#0f1115" stroke-width="2.5"/>
+          <circle cx="95" cy="95" r="18" fill="#f97316" stroke="#0f1115" stroke-width="3"/>
+          <polygon points="82,82 86,68 94,80" fill="#f97316" stroke="#0f1115" stroke-width="2.5"/>
+          <polygon points="108,82 104,68 96,80" fill="#f97316" stroke="#0f1115" stroke-width="2.5"/>
+          <!-- Cuerda tensa -->
+          <path d="M132,124 Q205,148 275,134" fill="none" stroke="#fef08a" stroke-width="4" stroke-dasharray="6,3"/>
+          <!-- Balsa improvisada con chalecos salvavidas y remos -->
+          <g transform="translate(315, 134)">
+            <rect x="-55" y="-8" width="110" height="18" rx="6" fill="#ff5e1a" stroke="#0f1115" stroke-width="3.5"/>
+            <line x1="-45" y1="-12" x2="45" y2="-12" stroke="#eab308" stroke-width="5"/>
+            <!-- Pi sentado en la balsa -->
+            <circle cx="0" cy="-34" r="11" fill="#b4693e" stroke="#0f1115" stroke-width="3"/>
+            <path d="M-14,-22 L14,-22 L18,-8 L-18,-8 Z" fill="#ffffff" stroke="#0f1115" stroke-width="3"/>
+          </g>
+        `,
+
+        // TORMENTA APOCALÍPTICA / FURIA DE DIOS
+        'storm-fury': `
+          <rect width="400" height="220" fill="#020617"/>
+          <!-- Relámpagos cruzando el cielo -->
+          <polyline points="110,0 85,60 120,65 80,140" fill="none" stroke="#38bdf8" stroke-width="5"/>
+          <polyline points="300,0 325,55 290,62 330,130" fill="none" stroke="#fef08a" stroke-width="4"/>
+          <!-- Lluvia diagonal intensa -->
+          <g stroke="#94a3b8" stroke-width="2" opacity="0.6">
+            <line x1="40" y1="10" x2="10" y2="90"/>
+            <line x1="160" y1="20" x2="130" y2="100"/>
+            <line x1="240" y1="10" x2="210" y2="90"/>
+            <line x1="360" y1="30" x2="330" y2="110"/>
+          </g>
+          <!-- Ola monstruosa envolviendo el bote -->
+          <path d="M0,185 Q120,40 240,150 Q320,90 400,170 L400,220 L0,220 Z" fill="#0f172a" stroke="#38bdf8" stroke-width="3.5"/>
+          <g transform="translate(215, 145) rotate(22)">
+            <path d="M-65,-10 L65,-10 L50,18 L-50,18 Z" fill="#ff5e1a" stroke="#0f1115" stroke-width="3.5"/>
+          </g>
+          ${speedLines}
+        `,
+
+        // NOCHE BIOLUMINISCENTE Y BALLENA / MEDUSAS
+        'biolum-night': `
+          <rect width="400" height="220" fill="#020617"/>
+          <!-- Estrellas y Vía Láctea -->
+          <circle cx="55" cy="35" r="2" fill="#ffffff"/>
+          <circle cx="130" cy="22" r="2.5" fill="#fde047"/>
+          <circle cx="240" cy="40" r="2" fill="#ffffff"/>
+          <circle cx="345" cy="28" r="2.5" fill="#2dd4bf"/>
+          <circle cx="290" cy="65" r="1.5" fill="#ffffff"/>
+          <!-- Mar brillante de plancton -->
+          <path d="M0,125 Q100,115 200,125 T400,125 L400,220 L0,220 Z" fill="#042f2e" stroke="#2dd4bf" stroke-width="3"/>
+          <!-- Medusas luminosas bajo el agua -->
+          <g stroke="#2dd4bf" fill="#14b8a6" fill-opacity="0.45" stroke-width="2">
+            <path d="M70,170 Q85,148 100,170 Z"/>
+            <path d="M78,170 L75,195 M85,170 L85,200 M92,170 L95,195" fill="none"/>
+            <path d="M290,165 Q310,140 330,165 Z"/>
+            <path d="M300,165 L296,195 M310,165 L310,202 M320,165 L324,195" fill="none"/>
+          </g>
+          <!-- Bote con Pi y el tigre mirando el abismo iluminado -->
+          <g transform="translate(200, 122)">
+            <path d="M-85,-8 L85,-8 L68,20 L-68,20 Z" fill="#0f172a" stroke="#2dd4bf" stroke-width="3"/>
+            <circle cx="-42" cy="-20" r="8" fill="#2dd4bf"/>
+            <circle cx="42" cy="-22" r="11" fill="#f97316" stroke="#2dd4bf" stroke-width="2"/>
+          </g>
+        `,
+
+        // LA ISLA FLOTANTE CARNÍVORA / SURICATAS
+        'mystery-island': `
+          <rect width="400" height="220" fill="url(#sky-${artType})"/>
+          <path d="M0,150 L400,150 L400,220 L0,220 Z" fill="url(#sea-${artType})" stroke="#0f1115" stroke-width="3.5"/>
+          <!-- Masa de algas verde esmeralda -->
+          <path d="M35,155 Q110,95 200,105 Q295,90 365,155 Z" fill="#15803d" stroke="#0f1115" stroke-width="4"/>
+          <!-- Árboles retorcidos de raíces -->
+          <path d="M130,125 L130,65 M130,85 L105,65 M130,80 L155,60" stroke="#0f1115" stroke-width="5" stroke-linecap="round"/>
+          <circle cx="130" cy="58" r="28" fill="#22c55e" stroke="#0f1115" stroke-width="3"/>
+          <path d="M265,125 L265,70 M265,88 L242,70 M265,85 L288,68" stroke="#0f1115" stroke-width="5" stroke-linecap="round"/>
+          <circle cx="265" cy="62" r="25" fill="#16a34a" stroke="#0f1115" stroke-width="3"/>
+          <!-- Siluetas de suricatas observando -->
+          <g fill="#fde047" stroke="#0f1115" stroke-width="2">
+            <rect x="175" y="128" width="7" height="18" rx="3"/>
+            <rect x="192" y="125" width="7" height="21" rx="3"/>
+            <rect x="210" y="130" width="7" height="16" rx="3"/>
+          </g>
+        `,
+
+        // LA COSTA DE MÉXICO / DESPEDIDA EN LA SELVA
+        'mexico-shore': `
+          <rect width="400" height="220" fill="url(#sky-${artType})"/>
+          <!-- Selva exuberante en la costa -->
+          <path d="M210,165 Q260,55 400,45 L400,175 Z" fill="#14532d" stroke="#0f1115" stroke-width="4"/>
+          <!-- Arena dorada y orilla -->
+          <path d="M0,145 Q170,135 400,165 L400,220 L0,220 Z" fill="#fde68a" stroke="#0f1115" stroke-width="3.5"/>
+          <path d="M0,145 Q110,138 190,152 L140,220 L0,220 Z" fill="#0284c7" stroke="#0f1115" stroke-width="3"/>
+          <!-- Richard Parker caminando hacia la selva sin mirar atrás -->
+          <g transform="translate(255, 130)">
+            <ellipse cx="0" cy="0" rx="34" ry="15" fill="#f97316" stroke="#0f1115" stroke-width="3"/>
+            <circle cx="34" cy="-8" r="12" fill="#f97316" stroke="#0f1115" stroke-width="3"/>
+            <path d="M-24,10 L-28,32 M-8,12 L-10,32 M14,12 L16,32 M26,10 L30,32" stroke="#f97316" stroke-width="6" stroke-linecap="round"/>
+            <path d="M-24,10 L-28,32 M-8,12 L-10,32 M14,12 L16,32 M26,10 L30,32" stroke="#0f1115" stroke-width="2" stroke-linecap="round"/>
+            <path d="M-34,-2 Q-55,-18 -62,-5" fill="none" stroke="#f97316" stroke-width="5" stroke-linecap="round"/>
+          </g>
+          <!-- Pi tendido en la arena mirando -->
+          <g transform="translate(125, 178)">
+            <ellipse cx="0" cy="0" rx="24" ry="8" fill="#f8fafc" stroke="#0f1115" stroke-width="2.5"/>
+            <circle cx="24" cy="-3" r="7" fill="#b4693e" stroke="#0f1115" stroke-width="2.5"/>
+          </g>
+        `
+      };
+
+      const innerArt = scenes[artType] || scenes['wide-boat'];
+
+      return `
+        <svg viewBox="0 0 400 220" class="w-full h-auto block border-b-4 border-black bg-zinc-900" preserveAspectRatio="xMidYMid slice">
+          ${defs}
+          ${innerArt}
+        </svg>
+      `;
+    }
+
+    // =========================================================================
+    // DATOS NARRATIVOS: PRÓLOGO, ESCENAS RAMIFICADAS Y 5 FINALES
+    // =========================================================================
+    const PROLOGUE_DATA = {
+      title: "PRÓLOGO: EL HIJO DEL ZOOLÓGICO Y LA FURIA DEL TSIMTSUM",
+      subtitle: "Antes de que el océano borrara todas las fronteras...",
+      panels: [
+        {
+          number: 1,
+          shot: "PLANO GENERAL • PONDICHERRY, INDIA",
+          art: "prologue-zoo",
+          sfx: "¡GRRR-HMMM!",
+          action: "Luz dorada atravesando los barrotes del Jardín Botánico y Zoológico de Pondicherry. Pi observa fascinado al tigre de Bengala.",
+          narration: "Me llamo Piscine Molitor Patel, pero todos me llaman Pi. Crecí entre templos hindúes, iglesias y mezquitas, buscando a Dios en cada rincón... y aprendiendo respeto frente a los barrotes de nuestro zoológico.",
+          dialogue: "«Los animales tienen alma, Pi, pero nunca cometas el error de ver en sus ojos un reflejo humano.» — Papá."
+        },
+        {
+          number: 2,
+          shot: "PRIMER PLANO • EL TIGRE RICHARD PARKER",
+          art: "tiger-roar",
+          sfx: "¡ROOOAAAR!",
+          action: "Richard Parker clava sus pupilas amarillas en Pi; un error administrativo de caza le dio un nombre de caballero inglés a una bestia letal.",
+          narration: "Con 200 kilos de músculo y rayas como tinta caligráfica, Richard Parker era el rey indiscutible del recinto. Mi padre me enseñó que el miedo nos mantiene vivos frente a él.",
+          dialogue: "«No es tu amigo, Pi. Es pura naturaleza implacable.»"
+        },
+        {
+          number: 3,
+          shot: "CONTRAPICADO DRAMÁTICO • EL CARGUERO TSIMTSUM",
+          art: "prologue-shipwreck",
+          sfx: "¡CRAAASH-BOOOOM!",
+          action: "Julio de 1977. En mitad del Pacífico, rumbo a una nueva vida en Canadá, una tormenta monstruosa parte el casco del Tsimtsum.",
+          narration: "Los marineros me arrojaron dentro de un bote salvavidas en medio del caos. El gigante de acero se hundió en la oscuridad llevándose a mi familia... y dejando el bote a merced de las olas.",
+          dialogue: "«¡Mamá! ¡Papá! ¡Ravi!... ¡El barco se hunde!»"
+        }
+      ]
+    };
+
+    const SCENES = {
+      // -----------------------------------------------------------------------
+      // ESCENA 1: EL DESPERTAR EN EL BOTE (Inicio obligatorio)
+      // -----------------------------------------------------------------------
+      scene_1: {
+        act: "ACTO I • EL NAUFRAGIO",
+        title: "ESCENA 1: EL DESPERTAR EN EL ARCA DEL CAOS",
+        theme: "storm",
+        panels: [
+          {
+            number: 1,
+            shot: "PLANO GENERAL • EL BOTE A LA DERIVA",
+            art: "wide-boat",
+            sfx: "¡SPLAAASH!",
+            action: "El amanecer gris ilumina el bote salvavidas de 8 metros sacudido por el oleaje. La lona naranja cubre la mitad delantera; en popa, Pi tiembla empapado.",
+            narration: "La tormenta ha cesado, pero el Pacífico sigue rugiendo. Estoy vivo, aferrado al banco de popa con mi camisa blanca hecha jirones.",
+            dialogue: "«Estoy solo... ¿Hay alguien más en este bote?»"
+          },
+          {
+            number: 2,
+            shot: "PRIMER PLANO • MIRADA DE ALERTA",
+            art: "pi-closeup",
+            sfx: "¡THUMP-THUMP!",
+            action: "Los ojos de Pi se abren de par en par con sudor frío recorriendo su mejilla. Un golpe seco sacude las tablas bajo la lona.",
+            narration: "Algo pesado respira bajo la lona naranja. Y en la cubierta abierta, un gemido desgarrador rompe el sonido de las olas.",
+            dialogue: "«Ese gruñido... ¡No es el viento!»"
+          },
+          {
+            number: 3,
+            shot: "PLANO CONJUNTO • CAOS ANIMAL A BORDO",
+            art: "animals-chaos",
+            sfx: "¡GRRR-YIP-YIP!",
+            action: "Una cebra con una pata rota intenta incorporarse; una hiena manchada con espuma en las fauces la acecha, mientras la orangután Orange Juice se aferra al borde mirando el mar buscando a su cría.",
+            narration: "No estoy solo. El arca se ha convertido en una jaula flotante sin barrotes: la cebra sufre, la hiena enloquece de pánico y Orange Juice tiembla de dolor maternal.",
+            dialogue: "«La hiena va a atacar a la cebra... ¡Y aún no sé qué se esconde bajo la lona!»"
+          }
+        ],
+        choices: [
+          {
+            id: "c1_raft",
+            text: "1. Poner distancia inmediata: usar los remos y chalecos salvavidas para improvisar una balsa flotante atada a la popa.",
+            effect: (s) => {
+              s.hasRaft = true;
+              s.piEnergy -= 10;
+              s.piMorale += 10;
+              s.tigerDistance = "A 4 metros (en balsa satélite)";
+              s.boatStatus = "Bote intacto + Balsa satélite";
+              s.weather = "Oleaje moderado, nubes dispersas";
+            },
+            next: "scene_2_raft"
+          },
+          {
+            id: "c1_intervene",
+            text: "2. Intentar ahuyentar a la hiena gritando y agitando un remo para proteger a la cebra herida y a Orange Juice.",
+            effect: (s) => {
+              s.triedSaveAnimals = true;
+              s.piEnergy -= 15;
+              s.piMorale -= 5;
+              s.tigerAggr = "Alerta (despertado por el ruido)";
+              s.weather = "Viento cortante, cielo plomizo";
+            },
+            next: "scene_2_chaos"
+          },
+          {
+            id: "c1_locker",
+            text: "3. Mantenerse agachado en silencio y registrar la taquilla de proa/popa en busca de suministros y armas antes de moverse.",
+            effect: (s) => {
+              s.water += 2;
+              s.rations += 2;
+              s.hasWhistle = true;
+              s.piMorale += 5;
+              s.boatStatus = "Taquilla abierta, lona intacta";
+              s.weather = "Bruma marina densa";
+            },
+            next: "scene_2_supplies"
+          }
+        ]
+      },
+
+      // -----------------------------------------------------------------------
+      // ESCENA 2A: CONSTRUYENDO LA BALSA (Emergencia de Richard Parker)
+      // -----------------------------------------------------------------------
+      scene_2_raft: {
+        act: "ACTO I • LA BESTIA OCULTA",
+        title: "ESCENA 2: LA SOMBRA BAJO LA LONA",
+        theme: "calm",
+        panels: [
+          {
+            number: 1,
+            shot: "PLANO DETALLE • NUDOS DE SUPERVIVENCIA",
+            art: "raft-build",
+            sfx: "¡TENS-CRACK!",
+            action: "Las manos heridas de Pi atan cuatro remos a tres chalecos salvavidas con cuerda de nylon, echando la estructura al agua tras la popa.",
+            narration: "Si la hiena pierde el control, no tendré adónde huir. Esta balsa será mi santuario en el agua.",
+            dialogue: "«¡Resiste, cuerda! Es mi única frontera.»"
+          },
+          {
+            number: 2,
+            shot: "CONTRAPICADO • EL REY DESPIERTA",
+            art: "tiger-roar",
+            sfx: "¡ROOOOOAAAR!",
+            action: "La hiena acaba de abalanzarse sobre Orange Juice en un estallido de furia, pero desde debajo de la lona surge como un rayo naranja y negro Richard Parker.",
+            narration: "En dos segundos brutales, Richard Parker liquida a la hiena. El silencio regresa al bote, roto solo por el jadeo del tigre de Bengala mirándome fijamente.",
+            dialogue: "«¡Richard Parker estaba bajo la lona todo este tiempo!»"
+          }
+        ],
+        choices: [
+          {
+            id: "c2a_whistle",
+            text: "1. Subir a la balsa satélite, sacar el silbato de emergencia y empezar a marcar límites sonoros con cada ola.",
+            effect: (s) => {
+              s.hasWhistle = true;
+              s.tigerDomination += 2;
+              s.tigerAggr = "Desconcertado por el silbato";
+              s.piMorale += 10;
+              s.weather = "Sol despejado, mar azul profundo";
+            },
+            next: "scene_3_territory"
+          },
+          {
+            id: "c2a_fish",
+            text: "2. Aprovechar que el tigre está saciado para acercar el bote con el remo y rescatar las raciones de la taquilla.",
+            effect: (s) => {
+              s.water += 3;
+              s.rations += 3;
+              s.piEnergy -= 10;
+              s.tigerDistance = "3 metros (vigilante)";
+              s.weather = "Sol intenso sobre el Pacífico";
+            },
+            next: "scene_3_supplies_hunt"
+          }
+        ]
+      },
+
+      // -----------------------------------------------------------------------
+      // ESCENA 2B: CAOS EN EL BOTE
+      // -----------------------------------------------------------------------
+      scene_2_chaos: {
+        act: "ACTO I • LA LEY DE LA NATURALEZA",
+        title: "ESCENA 2: DIENTES Y GARRAS",
+        theme: "storm",
+        panels: [
+          {
+            number: 1,
+            shot: "PLANO MEDIO • EL ATAQUE DE LA HIENA",
+            art: "animals-chaos",
+            sfx: "¡GNAASH-GRRR!",
+            action: "Pi golpea la borda con el remo, pero la hiena ignora sus gritos y arremete con furia ciega contra Orange Juice, que lucha valientemente.",
+            narration: "Mis gritos humanos no significan nada aquí. La naturaleza no entiende de piedad ni de justicia.",
+            dialogue: "«¡No! ¡Orange Juice, resiste!»"
+          },
+          {
+            number: 2,
+            shot: "CONTRAPICADO • LA APARICIÓN DEL TIGRE",
+            art: "tiger-roar",
+            sfx: "¡ROOOAAAR!",
+            action: "Despertado por el estruendo, Richard Parker rasga la lona y salta al centro del bote, acabando con la hiena y girando su cabeza monumental hacia Pi.",
+            narration: "El aire se congela en mis pulmones. A menos de tres metros, el tigre más grande que he visto me estudia como a su próxima presa.",
+            dialogue: "«Si corro, muero. Si me quedo inmóvil, muero.»"
+          }
+        ],
+        choices: [
+          {
+            id: "c2b_jump",
+            text: "1. Lanzarse al agua aferrado a un salvavidas y construir rápidamente la balsa satélite desde fuera.",
+            effect: (s) => {
+              s.hasRaft = true;
+              s.piEnergy -= 15;
+              s.tigerDistance = "A 4 metros (en balsa satélite)";
+              s.boatStatus = "Bote ocupado por tigre + Balsa";
+              s.weather = "Nubes disipándose, viento cálido";
+            },
+            next: "scene_3_territory"
+          },
+          {
+            id: "c2b_stare",
+            text: "2. Mantener la mirada firme, golpear el casco con el remo y hacer sonar el silbato salvavidas para imponer respeto.",
+            effect: (s) => {
+              s.hasWhistle = true;
+              s.tigerDomination += 2;
+              s.piMorale += 15;
+              s.tigerAggr = "Cauteloso, retrocede bajo la lona";
+              s.weather = "Cielo abierto, oleaje suave";
+            },
+            next: "scene_3_territory"
+          }
+        ]
+      },
+
+      // -----------------------------------------------------------------------
+      // ESCENA 2C: SUMINISTROS PRIMERO
+      // -----------------------------------------------------------------------
+      scene_2_supplies: {
+        act: "ACTO I • LA MENTE DEL SUPERVIVIENTE",
+        title: "ESCENA 2: EL ARSENAL DE LA TAQUILLA",
+        theme: "calm",
+        panels: [
+          {
+            number: 1,
+            shot: "PLANO DETALLE • EL BOTÍN DE SUPERVIVENCIA",
+            art: "detail-supplies",
+            sfx: "¡CLACK-CLICK!",
+            action: "Con precisión silenciosa, Pi extrae latas de agua dulce, galletas de emergencia, un silbato naranja y el manual de supervivencia.",
+            narration: "Papá siempre decía: el pánico mata antes que el hambre. Mientras la hiena y Orange Juice luchan en el centro, yo aseguro mi vida.",
+            dialogue: "«Agua, raciones, anzuelos y un silbato... Con esto puedo pensar.»"
+          },
+          {
+            number: 2,
+            shot: "CONTRAPICADO • EL RUGIDO QUE LO CAMBIA TODO",
+            art: "tiger-roar",
+            sfx: "¡ROOOAAAR!",
+            action: "Un rugido hace vibrar hasta los tornillos del casco. Richard Parker emerge de debajo de la lona, elimina a la hiena y reclama el bote entero.",
+            narration: "Richard Parker ha reclamado su trono. Tengo los suministros, pero estoy atrapado en la popa frente a un depredador perfecto.",
+            dialogue: "«Tengo provisiones, pero necesito un territorio propio ya.»"
+          }
+        ],
+        choices: [
+          {
+            id: "c2c_raft",
+            text: "1. Botar la balsa auxiliar con los suministros asegurados y establecer un campamento flotante.",
+            effect: (s) => {
+              s.hasRaft = true;
+              s.piEnergy -= 5;
+              s.tigerDistance = "A 4 metros (en balsa satélite)";
+              s.boatStatus = "Bote + Balsa abastecida";
+              s.weather = "Sol radiante, mar tranquilo";
+            },
+            next: "scene_3_territory"
+          },
+          {
+            id: "c2c_whistle",
+            text: "2. Usar el silbato y el balanceo de las olas para entrenar a Richard Parker a respetar la popa como zona prohibida.",
+            effect: (s) => {
+              s.tigerDomination += 3;
+              s.tigerAggr = "Condicionado por el mareo y el silbato";
+              s.piMorale += 10;
+              s.weather = "Calma luminosa";
+            },
+            next: "scene_3_territory"
+          }
+        ]
+      },
+
+      // -----------------------------------------------------------------------
+      // ESCENA 3: EL ADIESTRAMIENTO Y EL TERRITORIO
+      // -----------------------------------------------------------------------
+      scene_3_territory: {
+        act: "ACTO II • CONVIVENCIA Y LÍMITES",
+        title: "ESCENA 3: EL LENGUAJE DEL SILBATO Y EL MAR",
+        theme: "scorching",
+        panels: [
+          {
+            number: 1,
+            shot: "PLANO GENERAL • DOS REYES EN EL PACÍFICO",
+            art: "raft-build",
+            sfx: "¡FIIII-FIIII!",
+            action: "Bajo un sol implacable, Pi hace sonar el silbato cada vez que el oleaje marea a Richard Parker, asociando el sonido agudo con el malestar del mar.",
+            narration: "Si no puedo vencer su fuerza, debo dominar su mente. Cada ola que lo hace tambalearse va acompañada de mi silbato.",
+            dialogue: "«¡FIIII! ¡Este lado es mío, Richard Parker! ¡Respeto!»"
+          },
+          {
+            number: 2,
+            shot: "PRIMER PLANO • EL DILEMA DEL HAMBRE",
+            art: "pi-closeup",
+            sfx: "¡GRRR-SLURP!",
+            action: "Richard Parker jadea por el calor y el hambre, mirando el agua con desesperación. Pi sabe que un tigre hambriento romperá cualquier regla.",
+            narration: "Soy vegetariano desde que nací. Nunca he quitado una vida... pero si Richard Parker no come, yo seré su único alimento.",
+            dialogue: "«Si él muere de hambre, moriré antes. Debo pescar...»"
+          }
+        ],
+        choices: [
+          {
+            id: "c3_fish_feed",
+            text: "1. Pescar peces voladores y dorados, vencer mi repugnancia y lanzárselos a Richard Parker para mantenerlo saciado.",
+            effect: (s) => {
+              s.fedTiger = true;
+              s.tigerHunger = "Saciado";
+              s.tigerAggr = "Tolerante / Respeta la distancia";
+              s.tigerDomination += 2;
+              s.piMorale += 5;
+              s.rations += 1;
+              s.weather = "Atardecer naranja, brisa cálida";
+            },
+            next: "scene_4_night"
+          },
+          {
+            id: "c3_hoard",
+            text: "2. Priorizar mi propia supervivencia: racionar estrictamente el agua y la comida solo para mí, manteniendo distancia fría.",
+            effect: (s) => {
+              s.water += 1;
+              s.rations += 1;
+              s.tigerHunger = "Hambriento y desesperado";
+              s.tigerAggr = "Hostil / Al acecho";
+              s.piEnergy += 5;
+              s.weather = "Calor seco, horizonte inmóvil";
+            },
+            next: "scene_4_night"
+          },
+          {
+            id: "c3_share_water",
+            text: "3. Recoger agua de lluvia en un cubo y acercárselo con un remo para aliviar su sed, buscando un vínculo de compasión.",
+            effect: (s) => {
+              s.bondedWithTiger = true;
+              s.tigerHunger = "Hidratado, menos irritable";
+              s.tigerAggr = "Observador, baja la guardia";
+              s.tigerDomination += 1;
+              s.piMorale += 15;
+              s.weather = "Chubasco pasajero, arcoíris tenue";
+            },
+            next: "scene_4_night"
+          }
+        ]
+      },
+
+      // -----------------------------------------------------------------------
+      // ESCENA 3B: BÚSQUEDA DE SUMINISTROS EN PLENO DÍA
+      // -----------------------------------------------------------------------
+      scene_3_supplies_hunt: {
+        act: "ACTO II • RIESGO CALCULADO",
+        title: "ESCENA 3: EL SAQUEO SILENCIOSO",
+        theme: "scorching",
+        panels: [
+          {
+            number: 1,
+            shot: "PLANO DETALLE • EL ARCA DE RESERVAS",
+            art: "detail-supplies",
+            sfx: "¡CREAAAK!",
+            action: "Mientras Richard Parker dormita bajo la sombra de la lona, Pi desliza el gancho del remo y abre el compartimento estanco.",
+            narration: "Cada movimiento debe ser tan suave como la marea. Encuentro latas de agua, raciones de emergencia y un manual de navegación.",
+            dialogue: "«Con esta agua puedo sobrevivir semanas si la raciono.»"
+          },
+          {
+            number: 2,
+            shot: "PRIMER PLANO • UN PARPADEAR AMARILLO",
+            art: "tiger-roar",
+            sfx: "¡GRRR...!",
+            action: "Un ojo dorado se abre entre las sombras de la lona. Richard Parker emite un gruñido bajo que hace vibrar el aire.",
+            narration: "Me ha visto. No ataca porque aún digiere su última presa, pero me recuerda quién es el dueño del bote.",
+            dialogue: "«Retrocedo despacio... No le daré la espalda.»"
+          }
+        ],
+        choices: [
+          {
+            id: "c3b_feed",
+            text: "1. Lanzarle una porción de comida y empezar a pescar para consolidar el pacto de no agresión.",
+            effect: (s) => {
+              s.fedTiger = true;
+              s.tigerHunger = "Saciado";
+              s.tigerAggr = "Calmado";
+              s.tigerDomination += 2;
+              s.weather = "Crepúsculo violeta";
+            },
+            next: "scene_4_night"
+          },
+          {
+            id: "c3b_retreat",
+            text: "2. Retirarme en silencio a mi posición con todas las provisiones bien atadas a mi cuerpo.",
+            effect: (s) => {
+              s.water += 1;
+              s.rations += 1;
+              s.tigerHunger = "Hambriento";
+              s.tigerAggr = "Territorial";
+              s.weather = "Noche estrellada";
+            },
+            next: "scene_4_night"
+          }
+        ]
+      },
+
+      // -----------------------------------------------------------------------
+      // ESCENA 4: LA NOCHE BIOLUMINISCENTE (Dilema espiritual / filosófico)
+      // -----------------------------------------------------------------------
+      scene_4_night: {
+        act: "ACTO II • EL ESPEJO DEL COSMOS",
+        title: "ESCENA 4: EL OCÉANO DE ESTRELLAS LÍQUIDAS",
+        theme: "biolum",
+        panels: [
+          {
+            number: 1,
+            shot: "PLANO GENERAL • BIOLUMINISCENCIA INFINITA",
+            art: "biolum-night",
+            sfx: "¡SHIMMER-WHOOSH!",
+            action: "La noche convierte el Pacífico en un universo líquido: millones de microorganismos brillan en azul turquesa mientras una ballena gigante emerge iluminada junto al bote.",
+            narration: "El cielo y el mar han borrado su frontera. Flotamos en el centro de la creación, tan diminutos como motas de polvo.",
+            dialogue: "«Mira, Richard Parker... Es Dios respirando bajo nosotros.»"
+          },
+          {
+            number: 2,
+            shot: "PRIMER PLANO • DOS MIRADAS EN LA OSCURIDAD",
+            art: "pi-closeup",
+            sfx: "¡THUMP-THUMP!",
+            action: "El resplandor azul ilumina el rostro demacrado de Pi. A pocos metros, Richard Parker contempla las profundidades brillantes en silencio hipnótico.",
+            narration: "Por primera vez, el tigre no gruñe. Sus ojos reflejan las estrellas del agua, y siento que compartimos la misma soledad absoluta.",
+            dialogue: "«¿Qué ves en el abismo, Richard Parker?»"
+          }
+        ],
+        choices: [
+          {
+            id: "c4_contemplate",
+            text: "1. Entregarse a la contemplación espiritual y hablarle al tigre en voz baja, aceptando nuestro destino compartido.",
+            effect: (s) => {
+              s.spiritualDepth += 2;
+              s.bondedWithTiger = true;
+              s.piMorale += 15;
+              s.tigerAggr = "Sereno, hipnotizado por el mar";
+              s.weather = "Noche mágica, mar como un espejo";
+            },
+            next: "scene_5_storm"
+          },
+          {
+            id: "c4_navigate",
+            text: "2. Aprovechar la claridad de las estrellas para estudiar las constelaciones, reparar la lona y asegurar los amarres.",
+            effect: (s) => {
+              s.pragmaticScore += 2;
+              s.boatStatus = "Lona reforzada y amarres firmes";
+              s.piEnergy -= 5;
+              s.piMorale += 10;
+              s.weather = "Brisa nocturna constante";
+            },
+            next: "scene_5_storm"
+          },
+          {
+            id: "c4_despair",
+            text: "3. Sentirse aplastado por la inmensidad; consumir raciones extra buscando consuelo ante la pérdida de mi familia.",
+            effect: (s) => {
+              s.water = Math.max(0, s.water - 2);
+              s.rations = Math.max(0, s.rations - 2);
+              s.piMorale -= 15;
+              s.piEnergy += 5;
+              s.weather = "Nubes oscuras acercándose por el este";
+            },
+            next: "scene_5_storm"
+          }
+        ]
+      },
+
+      // -----------------------------------------------------------------------
+      // ESCENA 5: LA TORMENTA DE DIOS (Clímax de supervivencia física)
+      // -----------------------------------------------------------------------
+      scene_5_storm: {
+        act: "ACTO III • LA PRUEBA DEL TRUENO",
+        title: "ESCENA 5: LA IRA DEL CIELO",
+        theme: "storm",
+        panels: [
+          {
+            number: 1,
+            shot: "CONTRAPICADO • MUROS DE AGUA NEGRA",
+            art: "storm-fury",
+            sfx: "¡KRA-KOOOOM!",
+            action: "Olas de diez metros se alzan como montañas negras. Relámpagos ciegan la noche mientras la lluvia azota el bote como agujas de hielo.",
+            narration: "El cielo se ha abierto en canal. ¡Es un milagro de furia divina! Richard Parker ruge aterrorizado contra los truenos.",
+            dialogue: "«¡Alabado sea Dios, Señor de todas las tormentas! ¡Ven a verlo, Richard Parker!»"
+          },
+          {
+            number: 2,
+            shot: "PRIMER PLANO • AL LÍMITE DE LAS FUERZAS",
+            art: "pi-closeup",
+            sfx: "¡SPLASH-CRACK!",
+            action: "El agua inunda el bote. Si Pi se queda fuera, las olas lo tragarán; pero entrar bajo la lona significa compartir un espacio de dos metros con el tigre.",
+            narration: "La balsa exterior corre peligro de hacerse pedazos. El bote se hunde si no achico agua o me refugio bajo la lona.",
+            dialogue: "«¡No tengo elección! ¡O el mar me mata, o entro con él!»"
+          }
+        ],
+        choices: [
+          {
+            id: "c5_shelter_together",
+            text: "1. Refugiarse bajo la lona junto a Richard Parker, abrazando el silencio y confiando en el respeto construido.",
+            effect: (s) => {
+              s.survivedStorm = true;
+              s.bondedWithTiger = true;
+              s.spiritualDepth += 1;
+              s.piEnergy -= 15;
+              s.tigerAggr = "Aterrorizado pero no ataca a Pi";
+              s.weather = "Tormenta amainando tras el amanecer";
+            },
+            next: "scene_6_island"
+          },
+          {
+            id: "c5_tie_and_bail",
+            text: "2. Atarse al banco con doble cuerda, asegurar la lona desde fuera y achicar agua sin descanso hasta que pase el temporal.",
+            effect: (s) => {
+              s.survivedStorm = true;
+              s.pragmaticScore += 2;
+              s.piEnergy -= 25;
+              s.boatStatus = "Lona dañada, casco a flote";
+              s.weather = "Calma chicha tras la tempestad";
+            },
+            next: "scene_6_island"
+          },
+          {
+            id: "c5_reckless",
+            text: "3. Soltar los amarres de la balsa en medio del pánico y dejarse arrastrar por las olas sin protección.",
+            effect: (s) => {
+              s.hasRaft = false;
+              s.water = 0;
+              s.rations = 0;
+              s.piEnergy -= 35;
+              s.piMorale -= 25;
+              s.tigerHunger = "Famélico";
+              s.weather = "Sol abrasador, sin raciones";
+            },
+            next: "scene_6_island"
+          }
+        ]
+      },
+
+      // -----------------------------------------------------------------------
+      // ESCENA 6: LA ISLA MISTERIOSA Y EL DESENLACE
+      // -----------------------------------------------------------------------
+      scene_6_island: {
+        act: "ACTO III • EL ESPEJISMO VERDE",
+        title: "ESCENA 6: LA ISLA DE LAS RAÍCES CARNÍVORAS",
+        theme: "biolum",
+        panels: [
+          {
+            number: 1,
+            shot: "PLANO GENERAL • UN PARAÍSO IMPOSIBLE",
+            art: "mystery-island",
+            sfx: "¡RUSTLE-CHIRP!",
+            action: "Al borde de la inanición, el bote encalla en una masa flotante de algas verdes con bosques de raíces y miles de suricatas.",
+            narration: "Agua dulce en los estanques, raíces comestibles y peces para Richard Parker. Parecía el Edén prometido tras el infierno.",
+            dialogue: "«¡Tierra! ¡Agua dulce! ¡Estamos salvados!»"
+          },
+          {
+            number: 2,
+            shot: "PRIMER PLANO • EL SECRETO NOCTURNO",
+            art: "pi-closeup",
+            sfx: "¡GASP-THUMP!",
+            action: "Al caer la noche, Pi descubre un diente humano envuelto en las hojas de un árbol y ve cómo los estanques se vuelven ácido mortal.",
+            narration: "Esta isla nos dará vida de día... pero nos digerirá si nos quedamos. Si me quedo aquí, moriré olvidado del mundo.",
+            dialogue: "«No podemos quedarnos, Richard Parker. Tenemos que volver al mar.»"
+          }
+        ],
+        choices: [
+          {
+            id: "c6_pragmatic_depart",
+            text: "1. Cargar el bote con agua dulce y carne fresca, llamar con el silbato a Richard Parker y zarpar con rumbo calculado al este.",
+            effect: (s) => {
+              s.water += 4;
+              s.rations += 4;
+              s.pragmaticScore += 2;
+              s.finalChoice = "pragmatic";
+            },
+            next: "ENDING_EVAL"
+          },
+          {
+            id: "c6_bond_depart",
+            text: "2. Esperar pacientemente en la orilla hasta que Richard Parker decida volver al bote por voluntad propia, honrando nuestra alianza.",
+            effect: (s) => {
+              s.water += 3;
+              s.rations += 3;
+              s.bondedWithTiger = true;
+              s.finalChoice = "bond";
+            },
+            next: "ENDING_EVAL"
+          },
+          {
+            id: "c6_introspective",
+            text: "3. Zarpar mirando el horizonte con total claridad interior: comprender que el tigre y yo somos dos caras de la misma lucha por vivir.",
+            effect: (s) => {
+              s.spiritualDepth += 3;
+              s.finalChoice = "introspective";
+            },
+            next: "ENDING_EVAL"
+          },
+          {
+            id: "c6_stay_or_exhaust",
+            text: "4. Partir sin fuerzas apenas, dejando que la corriente decida nuestro destino final en el vacío azul.",
+            effect: (s) => {
+              s.piEnergy -= 20;
+              s.finalChoice = "exhaust";
+            },
+            next: "ENDING_EVAL"
+          }
+        ]
+      }
+    };
+
+    // =========================================================================
+    // LOS 5 FINALES DISTINTOS (Con epílogos ilustrados estilo Manga)
+    // =========================================================================
+    const ENDINGS = {
+      pragmatic: {
+        code: "FINAL I • SUPERVIVENCIA PRAGMÁTICA",
+        title: "EL DOMADOR DE LA RAZÓN Y LA MAREA",
+        badgeColor: "bg-sky-500 text-black",
+        panels: [
+          {
+            number: 1,
+            shot: "PLANO GENERAL • LA COSTA DE MÉXICO",
+            art: "mexico-shore",
+            sfx: "¡WHOOSH-SIGH!",
+            action: "227 días después del naufragio, la quilla del bote toca la arena dorada de Tomatlán, México. Richard Parker salta a la orilla y avanza hacia la selva.",
+            narration: "Gracias a la disciplina, el racionamiento y los límites claros, ambos sobrevivimos a lo imposible. El conocimiento y el respeto salvaron nuestras vidas.",
+            dialogue: "«Lo logramos, Richard Parker. Cada regla nos trajo hasta aquí.»"
+          },
+          {
+            number: 2,
+            shot: "PRIMER PLANO • MIRADA DE SUPERVIVIENTE",
+            art: "pi-closeup",
+            sfx: "¡THUMP!",
+            action: "Pi observa la selva cerrada tras la marcha del tigre, con una calma serena y la fuerza inquebrantable de quien venció al océano.",
+            narration: "Richard Parker desapareció entre la espesura sin mirar atrás. Como buen animal salvaje, cerró su capítulo en el momento exacto.",
+            dialogue: "«Adiós, maestro de mi supervivencia.»"
+          }
+        ],
+        epilogueText: "Has alcanzado el final de Supervivencia Pragmática. Tu gestión fría de los recursos, el establecimiento de límites con el silbato y tu temple ante la tormenta permitieron que tanto Pi como Richard Parker llegaran con vida a tierra firme."
+      },
+
+      bond: {
+        code: "FINAL II • VÍNCULO TENSO Y SIMBÓLICO",
+        title: "DOS ALMAS EN UN MISMO BOTE",
+        badgeColor: "bg-amber-400 text-black",
+        panels: [
+          {
+            number: 1,
+            shot: "PLANO GENERAL • DESPEDIDA EN EL UMBRAL VERDE",
+            art: "mexico-shore",
+            sfx: "¡RUSTLE-ROAR!",
+            action: "En la playa de México, Richard Parker se detiene justo al borde de la selva. Durante un segundo eterno, gira levemente la cabeza hacia Pi antes de desaparecer.",
+            narration: "Nunca fuimos amigos, porque él es un tigre y yo un hombre. Pero en la oscuridad de la tormenta y bajo las estrellas líquidas, nos mantuvimos vivos mutuamente.",
+            dialogue: "«No necesitabas mirar atrás... Pero gracias por haberlo hecho en mi corazón.»"
+          },
+          {
+            number: 2,
+            shot: "PRIMER PLANO • LÁGRIMAS DE GRATITUD",
+            art: "pi-closeup",
+            sfx: "¡DRIP...!",
+            action: "Pi llora en la arena no por dolor, sino porque Richard Parker se marchó sin una despedida formal, recordándole la partida de su familia.",
+            narration: "En la vida, lo más importante es aprender a decir adiós cuando llega el momento.",
+            dialogue: "«Que Dios te acompañe en esa selva, Richard Parker.»"
+          }
+        ],
+        epilogueText: "Has alcanzado el final de Vínculo Tenso y Simbólico. A través de la compasión, el respeto mutuo y la convivencia en los momentos más oscuros, forjaste una alianza espiritual inolvidable con la bestia."
+      },
+
+      introspective: {
+        code: "FINAL III • GIRO INTROSPECTIVO",
+        title: "EL TIGRE QUE HABITA EN EL ESPEJO",
+        badgeColor: "bg-emerald-400 text-black",
+        panels: [
+          {
+            number: 1,
+            shot: "PLANO GENERAL • EL OCÉANO Y LA MEMORIA",
+            art: "biolum-night",
+            sfx: "¡SILENCE...!",
+            action: "Pi contempla su propio reflejo en el agua calma junto a la silueta del tigre. Dos figuras que se funden en una sola sombra.",
+            narration: "¿Y si nunca hubo un tigre en el bote? ¿Y si Richard Parker fue la ferocidad que mi espíritu tuvo que inventar para sobrevivir a lo impensable?",
+            dialogue: "«En ambas historias el barco se hunde, mi familia muere y yo sufro... ¿Cuál prefieres tú?»"
+          },
+          {
+            number: 2,
+            shot: "PRIMER PLANO • LA VERDAD DEL ALMA",
+            art: "pi-closeup",
+            sfx: "¡THUMP-THUMP!",
+            action: "Con ojos profundos y serenos, Pi sonríe levemente mientras los pescadores mexicanos lo rescatan en la orilla.",
+            narration: "Y así es con Dios. La historia con el tigre es la mejor historia, porque mantiene viva la esperanza.",
+            dialogue: "«Richard Parker vive dentro de mí.»"
+          }
+        ],
+        epilogueText: "Has alcanzado el final de Giro Introspectivo. Al profundizar en la dimensión espiritual y filosófica del viaje, descubriste que Richard Parker representa la voluntad indómita de supervivencia del propio Pi."
+      },
+
+      exhaust: {
+        code: "FINAL IV • DESGASTE EXTREMO",
+        title: "SALVADOS POR EL AZAR DEL HORIZONTE",
+        badgeColor: "bg-orange-500 text-black",
+        panels: [
+          {
+            number: 1,
+            shot: "PLANO GENERAL • LA ORILLA DEL MILAGRO",
+            art: "mexico-shore",
+            sfx: "¡THUD...!",
+            action: "Casi inconsciente, consumido por la sed y el sol, Pi cae de bruces en la arena mientras el tigre avanza tambaleándose hacia los árboles.",
+            narration: "No quedaba fuerza ni agua ni esperanza. Solo el impulso ciego de las corrientes del Pacífico nos arrojó contra la costa antes de que nuestros corazones se detuvieran.",
+            dialogue: "«Arena... ¿Esto es el cielo o la tierra?»"
+          }
+        ],
+        epilogueText: "Has alcanzado el final de Desgaste Extremo. Llevaste tu cuerpo y tu mente hasta el límite absoluto; sobreviviste por un hilo gracias a las corrientes oceánicas."
+      },
+
+      tragic: {
+        code: "FINAL V • FINAL TRÁGICO / AMBIGUO",
+        title: "DEVORADO POR LA INMENSIDAD AZUL",
+        badgeColor: "bg-red-600 text-white",
+        panels: [
+          {
+            number: 1,
+            shot: "PLANO GENERAL • EL BOTE VACÍO EN EL INFINITO",
+            art: "wide-boat",
+            sfx: "¡WHOOOOSH...!",
+            action: "El bote salvavidas sigue flotando en calma absoluta bajo un cielo despejado. Ya no se ven figuras en cubierta; solo el brillo dorado de dos ojos bajo la lona.",
+            narration: "El Pacífico es inmenso y no guarda registros de quienes se pierden en él. Sin agua ni límites, la naturaleza reclamó lo que siempre le perteneció.",
+            dialogue: "«El horizonte se cierra...»"
+          }
+        ],
+        epilogueText: "Has alcanzado el Final Trágico / Ambiguo. La falta de recursos, el agotamiento extremo o la hostilidad con Richard Parker sellaron el destino del bote en la inmensidad del Pacífico."
+      }
+    };
+
+    // =========================================================================
+    // ESTADO GLOBAL DE LA PARTIDA
+    // =========================================================================
+    let gameState = {};
+
+    function initGameState() {
+      gameState = {
+        currentView: "prologue", // 'prologue' | 'scene' | 'ending'
+        currentSceneId: "scene_1",
+        endingId: null,
+        turnCount: 0,
+        // Estadísticas de Pi
+        piEnergy: 85,
+        piMorale: 75,
+        // Estado de Richard Parker
+        tigerHunger: "Desconocida / Bajo la lona",
+        tigerAggr: "Oculto / Impredecible",
+        tigerDistance: "2 metros (bajo la lona)",
+        tigerDomination: 0,
+        // Recursos y entorno
+        water: 2,
+        rations: 2,
+        boatStatus: "Lona cubierta, animales en pánico",
+        weather: "Resaca tras la tormenta",
+        // Flags de memoria narrativa
+        hasRaft: false,
+        hasWhistle: false,
+        triedSaveAnimals: false,
+        fedTiger: false,
+        bondedWithTiger: false,
+        survivedStorm: false,
+        spiritualDepth: 0,
+        pragmaticScore: 0,
+        finalChoice: null,
+        // Historial de decisiones
+        history: []
+      };
+    }
+
+    // =========================================================================
+    // EVALUACIÓN INTELIGENTE DEL FINAL SEGÚN DECISIONES Y ESTADÍSTICAS
+    // =========================================================================
+    function evaluateEnding() {
+      const s = gameState;
+      // Si los recursos y la energía quedaron en cero tras decisiones temerarias
+      if (s.piEnergy <= 15 && s.water === 0 && !s.fedTiger && !s.bondedWithTiger) {
+        return "tragic";
+      }
+      if (s.finalChoice === "introspective" || s.spiritualDepth >= 4) {
+        return "introspective";
+      }
+      if (s.finalChoice === "bond" || (s.bondedWithTiger && s.fedTiger)) {
+        return "bond";
+      }
+      if (s.finalChoice === "pragmatic" || s.pragmaticScore >= 3 || s.tigerDomination >= 3) {
+        return "pragmatic";
+      }
+      if (s.piEnergy <= 35 || s.finalChoice === "exhaust") {
+        return "exhaust";
+      }
+      return "pragmatic";
+    }
+
+    // =========================================================================
+    // FUNCIONES DE RENDERIZADO DE UI
+    // =========================================================================
+    function setBodyTheme(themeName) {
+      document.body.className = `theme-${themeName} min-h-screen flex flex-col justify-between selection:bg-orange-500 selection:text-white`;
+    }
+
+    function updateHeaderBadge(text) {
+      const badge = document.getElementById("header-act-badge");
+      if (badge) badge.textContent = text;
+      document.getElementById("history-count").textContent = gameState.history.length;
+    }
+
+    // Renderizar una viñeta estilo manga
+    function renderPanelHTML(panel, theme, index) {
+      const delay = index * 110;
+      return `
+        <article class="manga-panel screentone rounded-lg overflow-hidden flex flex-col justify-between animate-panel" style="animation-delay: ${delay}ms">
+          <!-- Cabecera de viñeta: Número y Tipo de Plano -->
+          <div class="bg-zinc-950 text-white px-3.5 py-2 border-b-4 border-black flex items-center justify-between gap-2">
+            <span class="bg-orange-500 text-black font-manga-title text-lg px-2.5 py-0.2 border-2 border-white leading-tight">
+              VIÑETA #${panel.number}
+            </span>
+            <span class="font-manga-hud text-xs sm:text-sm uppercase tracking-wider text-amber-300 font-bold text-right">
+              🎬 ${panel.shot}
+            </span>
+          </div>
+
+          <!-- Arte SVG Manga + Onomatopeya flotante -->
+          <div class="relative">
+            ${renderMangaIllustration(panel.art, theme)}
+            <div class="absolute bottom-2.5 right-3 pointer-events-none select-none transform -rotate-3">
+              <span class="sfx-text ${panel.sfx.includes('ROO') || panel.sfx.includes('CRAA') ? 'sfx-red' : ''} text-2xl sm:text-3xl">
+                ${panel.sfx}
+              </span>
+            </div>
+          </div>
+
+          <!-- Bloque narrativo de la viñeta -->
+          <div class="p-4 space-y-3 flex-grow flex flex-col justify-between bg-[#faf7ef]">
+            <!-- Acción y Composición Visual -->
+            <div class="text-xs sm:text-sm text-zinc-700 border-l-4 border-zinc-900 pl-2.5 italic">
+              <strong class="font-manga-hud uppercase text-zinc-950 not-italic">Composición y Acción:</strong>
+              ${panel.action}
+            </div>
+
+            <!-- Cuadro de Narración -->
+            <div class="narrator-box px-3 py-2 rounded text-sm sm:text-base font-bold text-zinc-900 leading-snug">
+              ${panel.narration}
+            </div>
+
+            <!-- Bocadillo de pensamiento/diálogo de Pi -->
+            <div class="thought-bubble px-3.5 py-2.5 text-sm sm:text-base text-zinc-950 font-bold">
+              <span class="text-[11px] font-manga-hud uppercase tracking-wider text-orange-600 block mb-0.5">
+                💭 Voz / Pensamiento de Pi:
+              </span>
+              ${panel.dialogue}
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    // Renderizar el Panel de Estado / Resumen de Situación Actual
+    function renderStatusSummaryHTML() {
+      const s = gameState;
+      const energyClamped = Math.max(0, Math.min(100, s.piEnergy));
+      const moraleClamped = Math.max(0, Math.min(100, s.piMorale));
+
+      return `
+        <section class="manga-panel screentone-heavy rounded-lg p-4 sm:p-5 bg-zinc-100 mt-6 animate-panel">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b-4 border-black pb-2.5 mb-4">
+            <div class="flex items-center gap-2">
+              <span class="bg-zinc-950 text-amber-400 font-manga-title text-xl px-3 py-0.5">
+                📊 RESUMEN DE SITUACIÓN ACTUAL
+              </span>
+              <span class="font-manga-hud text-xs sm:text-sm font-bold uppercase text-zinc-700">
+                Turno #${s.turnCount + 1} • Decisión Crítica
+              </span>
+            </div>
+            <span class="text-xs font-manga-hud bg-amber-300 border-2 border-black px-2.5 py-0.5 font-bold">
+              CLIMA: ${s.weather.toUpperCase()}
+            </span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <!-- 1. Estado de Pi -->
+            <div class="bg-white border-3 border-black p-3.5 rounded shadow-[4px_4px_0px_#0f1115]">
+              <h3 class="font-manga-title text-lg text-sky-700 tracking-wide mb-2 flex items-center gap-1.5">
+                <span>🧑🏾‍🦱</span> ESTADO DE PI PATEL
+              </h3>
+              <div class="space-y-2 text-xs sm:text-sm font-bold">
+                <div>
+                  <div class="flex justify-between mb-0.5">
+                    <span>Energía Física:</span>
+                    <span>${energyClamped}%</span>
+                  </div>
+                  <div class="w-full h-3 bg-zinc-300 border-2 border-black rounded-full overflow-hidden">
+                    <div class="h-full ${energyClamped > 40 ? 'bg-emerald-500' : 'bg-red-600'}" style="width: ${energyClamped}%"></div>
+                  </div>
+                </div>
+                <div>
+                  <div class="flex justify-between mb-0.5">
+                    <span>Moral y Determinación:</span>
+                    <span>${moraleClamped}%</span>
+                  </div>
+                  <div class="w-full h-3 bg-zinc-300 border-2 border-black rounded-full overflow-hidden">
+                    <div class="h-full bg-amber-400" style="width: ${moraleClamped}%"></div>
+                  </div>
+                </div>
+                <p class="text-xs text-zinc-600 pt-1">
+                  Equipamiento: ${s.hasRaft ? '✅ Balsa satélite' : '❌ Sin balsa'} • ${s.hasWhistle ? '✅ Silbato' : '❌ Sin silbato'}
+                </p>
+              </div>
+            </div>
+
+            <!-- 2. Estado/Actitud de Richard Parker -->
+            <div class="bg-white border-3 border-black p-3.5 rounded shadow-[4px_4px_0px_#0f1115]">
+              <h3 class="font-manga-title text-lg text-orange-600 tracking-wide mb-2 flex items-center gap-1.5">
+                <span>🐅</span> RICHARD PARKER
+              </h3>
+              <ul class="space-y-1.5 text-xs sm:text-sm font-bold text-zinc-800">
+                <li><span class="text-zinc-500">Hambre:</span> ${s.tigerHunger}</li>
+                <li><span class="text-zinc-500">Actitud:</span> <span class="text-red-700">${s.tigerAggr}</span></li>
+                <li><span class="text-zinc-500">Distancia:</span> ${s.tigerDistance}</li>
+              </ul>
+            </div>
+
+            <!-- 3. Recursos y Entorno -->
+            <div class="bg-white border-3 border-black p-3.5 rounded shadow-[4px_4px_0px_#0f1115]">
+              <h3 class="font-manga-title text-lg text-emerald-700 tracking-wide mb-2 flex items-center gap-1.5">
+                <span>⛵</span> RECURSOS Y ENTORNO
+              </h3>
+              <ul class="space-y-1.5 text-xs sm:text-sm font-bold text-zinc-800">
+                <li><span class="text-zinc-500">Agua Dulce:</span> 💧 ${s.water} latas</li>
+                <li><span class="text-zinc-500">Raciones:</span> 🥫 ${s.rations} paquetes</li>
+                <li><span class="text-zinc-500">Bote:</span> ${s.boatStatus}</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    // Renderizar pantalla de Prólogo
+    function renderPrologue() {
+      setBodyTheme("prologue");
+      updateHeaderBadge("PRÓLOGO: PONDICHERRY & TSIMTSUM");
+
+      const container = document.getElementById("app-container");
+      const panelsHTML = PROLOGUE_DATA.panels
+        .map((p, idx) => renderPanelHTML(p, "prologue", idx))
+        .join("");
+
+      container.innerHTML = `
+        <div class="space-y-6">
+          <!-- Banner Título del Prólogo -->
+          <div class="manga-panel bg-amber-400 p-5 sm:p-6 rounded-lg text-center relative overflow-hidden">
+            <div class="inline-block bg-black text-white font-manga-hud text-xs uppercase tracking-widest px-3 py-1 mb-2">
+              CRÓNICA INTRODUCTORIA • CAPÍTULO 0
+            </div>
+            <h2 class="font-manga-title text-3xl sm:text-5xl text-zinc-950 tracking-wide">
+              ${PROLOGUE_DATA.title}
+            </h2>
+            <p class="font-bold text-zinc-900 text-sm sm:text-lg mt-1">
+              ${PROLOGUE_DATA.subtitle}
+            </p>
+          </div>
+
+          <!-- Grid de Viñetas del Prólogo -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            ${panelsHTML}
+          </div>
+
+          <!-- Botón de Inicio de Partida -->
+          <div class="manga-panel screentone bg-zinc-950 text-white p-6 rounded-lg text-center space-y-4">
+            <p class="text-amber-300 font-manga-hud uppercase tracking-wider text-sm sm:text-base">
+              El Tsimtsum ha desaparecido bajo las aguas del Pacífico. Tu historia de supervivencia comienza ahora.
+            </p>
+            <button onclick="startScene('scene_1')" class="manga-btn bg-orange-500 hover:bg-orange-400 text-black font-manga-title text-2xl sm:text-3xl px-8 py-3.5 rounded-lg inline-flex items-center gap-3">
+              <span>⚡ COMENZAR ESCENA 1: EL DESPERTAR EN EL BOTE</span>
+              <span>➔</span>
+            </button>
+          </div>
+        </div>
+      `;
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // Renderizar Escena Activa por Turnos
+    function renderScene(sceneId) {
+      const scene = SCENES[sceneId];
+      if (!scene) return;
+
+      gameState.currentView = "scene";
+      gameState.currentSceneId = sceneId;
+      setBodyTheme(scene.theme);
+      updateHeaderBadge(`${scene.act} • TURNO ${gameState.turnCount + 1}`);
+
+      const gridCols = scene.panels.length === 2 ? "md:grid-cols-2" : "md:grid-cols-3";
+      const panelsHTML = scene.panels
+        .map((p, idx) => renderPanelHTML(p, scene.theme, idx))
+        .join("");
+
+      const choicesHTML = scene.choices
+        .map(
+          (choice, i) => `
+          <button onclick="handleChoice('${sceneId}', ${i})"
+            class="manga-btn w-full text-left bg-white hover:bg-amber-200 text-zinc-950 p-4 rounded-lg flex items-start gap-3.5 group">
+            <span class="bg-zinc-950 group-hover:bg-orange-600 text-white font-manga-title text-xl px-3 py-1 rounded border-2 border-black shrink-0 transition-colors">
+              OPCIÓN ${i + 1}
+            </span>
+            <span class="font-bold text-sm sm:text-base leading-snug pt-0.5">
+              ${choice.text.replace(/^\d+\.\s*/, "")}
+            </span>
+          </button>
+        `
+        )
+        .join("");
+
+      const container = document.getElementById("app-container");
+      container.innerHTML = `
+        <div class="space-y-6">
+          <!-- Cabecera de Escena -->
+          <div class="manga-panel bg-zinc-950 text-white p-4 sm:p-5 rounded-lg flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <span class="text-xs font-manga-hud uppercase tracking-widest text-orange-400 block">
+                ${scene.act}
+              </span>
+              <h2 class="font-manga-title text-2xl sm:text-4xl text-amber-300 tracking-wide">
+                ${scene.title}
+              </h2>
+            </div>
+            <div class="bg-zinc-800 border-2 border-zinc-600 px-3 py-1.5 rounded text-xs font-manga-hud text-zinc-200">
+              ${scene.panels.length} VIÑETAS • ESPERANDO TU DECISIÓN
+            </div>
+          </div>
+
+          <!-- Secuencia de Viñetas -->
+          <div class="grid grid-cols-1 ${gridCols} gap-6">
+            ${panelsHTML}
+          </div>
+
+          <!-- Resumen de Situación Actual -->
+          ${renderStatusSummaryHTML()}
+
+          <!-- Opciones de Decisión (Deteniéndose para el usuario) -->
+          <section class="manga-panel screentone bg-amber-400 p-5 sm:p-6 rounded-lg space-y-4">
+            <div class="flex items-center gap-2.5 border-b-4 border-black pb-2">
+              <span class="text-2xl">⚡</span>
+              <h3 class="font-manga-title text-2xl sm:text-3xl text-zinc-950 tracking-wide">
+                ¿QUÉ DECIDE HACER PI AHORA?
+              </h3>
+            </div>
+            <div class="space-y-3">
+              ${choicesHTML}
+            </div>
+          </section>
+        </div>
+      `;
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // Procesar elección del usuario
+    function handleChoice(sceneId, choiceIndex) {
+      const scene = SCENES[sceneId];
+      const choice = scene.choices[choiceIndex];
+      if (!choice) return;
+
+      // Registrar en la bitácora
+      gameState.history.push({
+        turn: gameState.turnCount + 1,
+        sceneTitle: scene.title,
+        choiceText: choice.text
+      });
+
+      // Aplicar efectos en el estado del bote y personajes
+      if (typeof choice.effect === "function") {
+        choice.effect(gameState);
+      }
+
+      gameState.turnCount += 1;
+
+      if (choice.next === "ENDING_EVAL") {
+        const endingKey = evaluateEnding();
+        renderEnding(endingKey);
+      } else {
+        renderScene(choice.next);
+      }
+    }
+
+    // Renderizar Pantalla de Epílogo / Final
+    function renderEnding(endingKey) {
+      const ending = ENDINGS[endingKey] || ENDINGS.pragmatic;
+      gameState.currentView = "ending";
+      gameState.endingId = endingKey;
+      setBodyTheme("ending");
+      updateHeaderBadge(`EPÍLOGO • ${ending.code}`);
+
+      const gridCols = ending.panels.length === 1 ? "max-w-2xl mx-auto" : "md:grid-cols-2";
+      const panelsHTML = ending.panels
+        .map((p, idx) => renderPanelHTML(p, "calm", idx))
+        .join("");
+
+      const container = document.getElementById("app-container");
+      container.innerHTML = `
+        <div class="space-y-6">
+          <!-- Banner de Final Alcanzado -->
+          <div class="manga-panel screentone bg-zinc-950 text-white p-6 rounded-lg text-center space-y-3">
+            <span class="inline-block ${ending.badgeColor} font-manga-hud font-bold text-xs sm:text-sm uppercase tracking-widest px-4 py-1 border-2 border-white">
+              ${ending.code}
+            </span>
+            <h2 class="font-manga-title text-3xl sm:text-5xl text-amber-400 tracking-wide">
+              ${ending.title}
+            </h2>
+            <p class="max-w-3xl mx-auto text-sm sm:text-base text-zinc-200 leading-relaxed pt-1">
+              ${ending.epilogueText}
+            </p>
+          </div>
+
+          <!-- Viñetas del Epílogo -->
+          <div class="grid grid-cols-1 ${gridCols} gap-6">
+            ${panelsHTML}
+          </div>
+
+          <!-- Resumen Final y Botones para Explorar Otros Caminos -->
+          <div class="manga-panel bg-amber-300 p-6 rounded-lg text-center space-y-4">
+            <h3 class="font-manga-title text-2xl sm:text-3xl text-zinc-950">
+              FIN DE ESTA CRÓNICA EN EL PACÍFICO (1 DE 5 FINALES DESCUBIERTOS)
+            </h3>
+            <p class="font-bold text-zinc-900 text-sm sm:text-base max-w-2xl mx-auto">
+              Cada decisión sobre la balsa, el hambre de Richard Parker o tu fe en medio de la tormenta altera el desenlace de esta historia.
+            </p>
+            <div class="flex flex-wrap justify-center gap-4 pt-2">
+              <button onclick="toggleHistoryModal()" class="manga-btn bg-white text-black font-manga-hud font-bold text-base px-6 py-3 rounded-lg">
+                📜 REVISAR MI BITÁCORA
+              </button>
+              <button onclick="restartGame()" class="manga-btn bg-orange-600 hover:bg-orange-500 text-white font-manga-title text-2xl px-7 py-2.5 rounded-lg">
+                ↻ EXPLORAR OTRO CAMINO
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // Iniciar escena desde el prólogo
+    function startScene(sceneId) {
+      renderScene(sceneId);
+    }
+
+    // =========================================================================
+    // CONTROLES DE BITÁCORA Y REINICIO
+    // =========================================================================
+    function toggleHistoryModal() {
+      const modal = document.getElementById("history-modal");
+      const list = document.getElementById("history-list");
+
+      if (modal.classList.contains("hidden")) {
+        if (gameState.history.length === 0) {
+          list.innerHTML = `<p class="text-zinc-600 italic font-bold">Aún no has tomado decisiones en alta mar. Comienza la Escena 1 para escribir tu crónica.</p>`;
+        } else {
+          list.innerHTML = gameState.history
+            .map(
+              (item) => `
+              <div class="bg-white border-3 border-black p-3 rounded shadow-[3px_3px_0px_#0f1115]">
+                <div class="text-xs font-manga-hud uppercase text-orange-600 font-bold">
+                  Turno #${item.turn} • ${item.sceneTitle}
+                </div>
+                <div class="font-bold text-zinc-900 mt-1">
+                  ➔ ${item.choiceText}
+                </div>
+              </div>
+            `
+            )
+            .join("");
+        }
+        modal.classList.remove("hidden");
+      } else {
+        modal.classList.add("hidden");
+      }
+    }
+
+    function confirmRestart() {
+      document.getElementById("restart-modal").classList.remove("hidden");
+    }
+
+    function closeRestartModal() {
+      document.getElementById("restart-modal").classList.add("hidden");
+    }
+
+    function restartGame() {
+      closeRestartModal();
+      document.getElementById("history-modal").classList.add("hidden");
+      initGameState();
+      renderPrologue();
+    }
+
+    // =========================================================================
+    // INICIALIZACIÓN AL CARGAR LA VENTANA
+    // =========================================================================
+    window.onload = function () {
+      initGameState();
+      renderPrologue();
+    };
+  </script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+PROCESO DE RESOLUCIÓN — A LA DERIVA: LA ISLA DE LOS ECOS
+
+Contenido del paquete:
+- index.html: página web de documentación del proceso.
+- Prompt 1-2.pdf: documento original con los prompts.
+- ChatGPT1.html, ChatGPT2.html, ChatGPT3.html: soluciones ChatGPT.
+- Gemini1.html, Gemini2(final).html: soluciones Gemini.
+
+Para usarlo:
+1. Extrae todo el ZIP en una misma carpeta.
+2. Abre index.html con Firefox, Chrome o Edge.
+3. En la sección "Soluciones HTML", abre o descarga cada versión.
+4. Mantén juntos los archivos para que las vistas previas y los enlaces funcionen.
+
+Nota:
+El archivo final Gemini2(final).html contiene 12 páginas de cómic incrustadas y no necesita archivos de imagen adicionales.
